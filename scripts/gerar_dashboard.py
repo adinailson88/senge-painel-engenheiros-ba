@@ -99,7 +99,9 @@ def main():
                    aparar={"nome": 130, "executor": 60, "repassador": 60, "motivo_informado": 160})
     serie = tabela("painel_serie.csv")
     ref = tabela("painel_referencias.csv")
-    dados = {"mun": mun, "rem": rem, "obras": obras, "serie": serie, "ref": ref, "mapa": mapa(),
+    san = tabela("painel_saneamento.csv")
+    emp = tabela("painel_empresas_publicas.csv")
+    dados = {"mun": mun, "rem": rem, "obras": obras, "serie": serie, "ref": ref, "san": san, "emp": emp, "mapa": mapa(),
              "meta": {"gerado_em": date.today().isoformat(), "cgu_completo": cgu_ok, "ano_rais": 2025}}
     texto = json.dumps(dados, ensure_ascii=False, separators=(",", ":"))
     modelo = (RAIZ / "scripts" / "dashboard_template.html").read_text(encoding="utf-8")

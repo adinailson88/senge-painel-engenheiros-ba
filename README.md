@@ -18,6 +18,8 @@ Se uma coleta falhar, o fluxo mantém a anterior e o painel continua no ar. Se a
 | Arquivo | Fonte | Quando refazer |
 | --- | --- | --- |
 | `saida/painel/fonte_rais2025_*.txt`, `fonte_rais_serie_2021_2025.txt` | RAIS (Base dos Dados, BigQuery) | Uma vez por ano, quando sai a nova RAIS |
+| `saida/painel/fonte_snis_2022_prestadores_ba.txt` | SNIS 2022 (Base dos Dados), prestadores de água e esgoto de abrangência local | Quando sair novo SNIS |
+| `saida/painel/fonte_rais2025_empresas_publicas_engenharia.txt` | RAIS 2025, naturezas jurídicas 2011 e 2038, mesmas famílias de engenharia | Uma vez por ano, junto com a RAIS |
 | `saida/base_municipal.csv`, `siconfi_dca_obras_5anos.csv` | Siconfi (RGF, DCA), PNCP, Transferegov | Quando saírem novos RGF ou DCA |
 | `saida/quadro_engenheiros.csv` | Portais de transparência, leis e editais (Salvador, Itabuna) | Quando houver novo levantamento |
 | `saida/painel/territorios_identidade_ba.csv` | Governo da Bahia, via DIEESE | Raramente |

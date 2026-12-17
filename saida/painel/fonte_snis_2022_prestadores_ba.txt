@@ -1,0 +1,104 @@
+cod_ibge|prestador|sigla|servico|natureza|empregados|despesa_pessoal|investimento|atend_agua|atend_esgoto|coleta_esgoto|trat_esgoto|perda_agua|receita_operacional
+2900108|Prefeitura Municipal de Abaira|PMA|Agua e Esgoto|Administracao publica direta|15|270000||99.85||88.89|0|37.93|0
+2900355|Prefeitura Municipal de Adustina|PMA|Esgotos|Administracao publica direta|1|30000|||||0||0
+2900504|Servico Autonomo de Agua e Esgoto|SAAE|Agua|Autarquia|7|224798|0|73.44||||45.83|498200
+2900603|Prefeitura Municipal de Aiquara|PMA|Esgotos|Administracao publica direta|1|37906|||||0||0
+2900702|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|168|16064498|1326734|97.26||38.85|69.48|70.99|41382582
+2901601|Prefeitura Municipal de Antas|PMA|Esgotos|Administracao publica direta|2|32000|||||0||0
+2901700|Prefeitura Municipal de Antonio Cardoso|PMAC|Esgotos|Administracao publica direta|108|1878340|||||0||2200
+2902104|Prefeitura Municipal de Araci|PMA|Esgotos|Administracao publica direta|1|10000|||||0||0
+2902302|Prefeitura Municipal de Aratuipe|PMA|Esgotos|Administracao publica direta|12|100428|||||0||0
+2902658|Prefeitura Municipal de Banzae|PMB|Esgotos|Administracao publica direta|1|25562|||||0||0
+2902708|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|35|1165722|1219296|78.29||90|100|29.82|4511011
+2902807|Prefeitura Municipal de Barra da Estiva|PMBE|Agua e Esgoto|Administracao publica direta|9|126720||71.85||98.87|0|46.74|0
+2903102|Prefeitura Municipal de Barra do Rocha|PMBR|Esgotos|Administracao publica direta|10|180000|||||0||0
+2903805|Prefeitura Municipal de Boa Vista do Tupim|PMBVT|Esgotos|Administracao publica direta|5|78780|||||0||0
+2903904|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|69|4922537|371501|100||35.87|68.9|23.63|13185382
+2904100|Servico Autonomo de Agua e Esgoto|SAAE|Agua|Autarquia|12|238593|110000|21.6||||88.03|708211
+2904308|Prefeitura Municipal de Brejoes|PMB|Esgotos|Administracao publica direta|7|127000|||||0||0
+2904506|Prefeitura Municipal de Brotas de Macaubas|PMBM|Esgotos|Administracao publica direta|3|46485|||||0||0
+2904753|Servico Autonomo de Agua e Esgoto|SAAE|Agua|Autarquia|22|504930|20000|51.05||||22.6|2053293
+2904803|Prefeitura Municipal de Caatiba|PMC|Esgotos|Administracao publica direta|10|458166|||||0||850000
+2905008|Prefeitura Municipal de Cacule|PMC|Esgotos|Administracao publica direta|2|50000|||||20.69||2000
+2906808|Prefeitura Municipal de Cansancao|PMC|Esgotos|Administracao publica direta|9|86400|||||0||0
+2906824|Prefeitura Municipal de Canudos|PMC|Esgotos|Administracao publica direta|2|37680|||||0||0
+2907103|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|20|1298051|8956|100||28.76|100|11.19|4542903
+2907202|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|70|3387928|0|90.45||58.82|0|92.73|4755153
+2907509|Prefeitura Municipal de Catu|PMC|Esgotos|Administracao publica direta|1|30000|||||0||0
+2907509|Servico Autonomo de Agua e Esgoto|SAAE|Agua|Autarquia|81|3985198|280468|99.52||||62.45|10491770
+2907806|Prefeitura Municipal de Cicero Dantas|PMCD|Esgotos|Administracao publica direta|4|72496|||||0||0
+2909208|Prefeitura Municipal de Coronel Joao Sa|PMCJS|Esgotos|Administracao publica direta|12|1148131|||||0||0
+2909307|Prefeitura Municipal de Correntina|PMC|Esgotos|Administracao publica direta|7|89000|||||0||0
+2909307|Servico Autonomo de Agua e Esgoto|SAAE|Agua|Autarquia|25|2220755|45167|81.87||||1.95|4546498
+2909901|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|53|1986418|144520|88.13||100|75.16|75.24|3571030
+2910107|Servico Autonomo de Agua e Esgotos|SAAE|Agua|Autarquia|16|466933|0|77.63||||22.99|1258443
+2910750|Prefeitura Municipal de Fatima|PMF|Esgotos|Administracao publica direta|6|94040|||||0||0
+2910776|Servico Autonomo de Agua e Esgoto|SAAE|Agua|Autarquia|5|84403|0|99.77||||21.87|398262
+2911253|Prefeitura Municipal de Gaviao|pmg|Esgotos|Administracao publica direta|1|40000|||||0||0
+2911857|Prefeitura Municipal de Heliopolis|PMH|Esgotos|Administracao publica direta|2|32000|||||0||0
+2911907|Prefeitura Municipal de Iacu|PMI|Esgotos|Administracao publica direta|15|250000|||||0||0
+2912103|Servico Autonomo de Agua e Esgoto|SAAE|Agua|Autarquia|10|1106772|3179|97.16||||4.62|2911804
+2912202|Prefeitura Municipal de Ibicoara|PMI|Esgotos|Administracao publica direta|8|116594|||||0||0
+2912301|Prefeitura Municipal de Ibicui|PMI|Esgotos|Administracao publica direta|14|758166|||||0||1758000
+2912707|Prefeitura Municipal de Ibirapitanga|PMI|Esgotos|Administracao publica direta|32|520000|||||0||16500
+2913408|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|1|22416|284831|82.47||61.98|92.57|23.24|1893312
+2913705|Prefeitura Municipal de Inhambupe|PMI|Esgotos|Administracao publica direta|4|132000|||||0||195000
+2914505|Prefeitura Municipal de Irara|PMI|Agua|Administracao publica direta|27|467606||21.79||||0|0
+2914802|Empresa Municipal de Agua e Saneamento Ambiental S/A|EMASA|Agua e Esgoto|Sociedade de economia mista com administracao publica|359|23709560|6709544|98.13||87.79|34.08|2.24|59199261
+2914901|Prefeitura Municipal de Itacare|PMI|Agua|Administracao publica direta|3|66000||18.17||||3.04|0
+2915106|Prefeitura Municipal de Itagi|PMI|Esgotos|Administracao publica direta|1|20000|||||0||45800
+2915502|Servico Autonomo de Agua e Esgoto de Itajuipe|SAAE|Agua e Esgoto|Autarquia|39|1317178|268673|100||83.7|0|35.6|3125004
+2916005|Prefeitura Municipal de Itanhem|PMI|Esgotos|Administracao publica direta|5|160210|||||0||12000
+2916401|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|125|5591785|112836|100||91.11|16.54|46.25|10920667
+2916500|Prefeitura Municipal de Itapicuru|PMI|Esgotos|Administracao publica direta|131|2175397|||||12.8||45251
+2916906|Prefeitura Municipal de Itirucu|PMI|Esgotos|Administracao publica direta|3|60321|||||0||0
+2917102|Servicos Autonomos de Agua e Esgotos|SAAE|Agua e Esgoto|Autarquia|23|2512643|0|96.92||60.95|0|0|3921921
+2917201|Prefeitura Municipal de Ituacu|PMI|Esgotos|Administracao publica direta|1|39000|||||0||0
+2917359|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|8|528587|7200|33.85||9.18|100|26.64|1747143
+2918100|Prefeitura Municipal de Jeremoabo|PMJ|Esgotos|Administracao publica direta|6|93744|||||0||0
+2918407|Servico Autonomo de Agua e Esgoto de Juazeiro|SAAE|Agua e Esgoto|Autarquia|514|16727875|2139436|89.3||64.3|82.25|41.46|41123261
+2918555|Prefeitura Municipal de Jussari|PMJ|Agua|Administracao publica direta|13|441125||84.04||||50|705014
+2918704|Prefeitura Municipal de Lafaiete Coutinho|PMLC|Esgotos|Administracao publica direta|1|33600|||||0||0
+2918902|Prefeitura Municipal de Lajedao|PML|Esgotos|Administracao publica direta|2|31560|||||0||0
+2919108|Prefeitura Municipal de Lamarao|PML|Esgotos|Administracao publica direta|1|90000|||||0||40000
+2919702|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|22|986954|112080|88.8||49.48|0|0|2457479
+2919801|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|44|2982314|106029|90||37.56|0|36.72|5530274
+2919900|Prefeitura Municipal de Macurure|PMM|Agua|Administracao publica direta|3|51830||62.82||||66.67|0
+2919959|Prefeitura Municipal de Maetinga|PMM|Esgotos|Administracao publica direta|1|9000|||||0||40000
+2920007|Prefeitura Municipal de Maiquinique|PMM|Esgotos|Administracao publica direta|10|87000|||||0||50000
+2920106|Prefeitura Municipal de Mairi|PMM|Esgotos|Administracao publica direta|40|324000|||||0||300000
+2921450|Prefeitura Municipal de Mirante|PMM|Esgotos|Administracao publica direta|1|18560|||||0||19000
+2921906|Prefeitura Municipal de Mucuge|PMM|Agua e Esgoto|Administracao publica direta|20|700000||100||55.82|100|3.83|0
+2922102|Prefeitura Municipal de Mundo Novo|PMMN|Esgotos|Administracao publica direta|10|175000|||||0||300000
+2922706|Prefeitura Municipal de Nova Canaa|PMNC|Esgotos|Administracao publica direta|35|755978|||||8.47||1176485
+2922755|Prefeitura Municipal de Nova Ibia|PMNI|Esgotos|Administracao publica direta||0|||||0||0
+2923035|Prefeitura Municipal de Novo Horizonte|PMNH|Agua|Administracao publica direta|10|185100||77.73||||12.12|0
+2923050|Prefeitura Municipal de Novo Triunfo|PMNT|Esgotos|Administracao publica direta|6|96135|||||0||0
+2923209|Sistema Autonomo de Agua e Esgotos|SAAE|Agua|Autarquia|4|98932|10000|32.59||||50|348000
+2923902|Prefeitura Municipal de Pau Brasil|PMPB|Esgotos|Administracao publica direta|2|0|||||0||0
+2924108|Prefeitura Municipal de Pedrao|PMP|Esgotos|Administracao publica direta|1|25382|||||0||0
+2924306|Prefeitura Municipal de Piata|PMP|Agua e Esgoto|Administracao publica direta|32|951467||100||1.97|0|66.41|0
+2924652|Prefeitura Municipal de Pintadas|PMP|Esgotos|Administracao publica direta|2|54434|||||100||0
+2924678|Prefeitura Municipal de Pirai do Norte|PMPN|Esgotos|Administracao publica direta||438931|||||0||0
+2925808|Prefeitura Municipal de Queimadas|PMQ|Esgotos|Administracao publica direta|3|50000|||||0||0
+2926004|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|57|1528691|0|57.75||80|33.33|11.95|3542672
+2926657|Servico Autonomo de Agua e Esgoto|SAAE|Esgotos|Autarquia|24|500166|76970||||0||814930
+2927101|Prefeitura Municipal de Rodelas|PMR|Agua e Esgoto|Administracao publica direta|12|200356||94.1||100|27.6|50|0
+2928000|Prefeitura Municipal de Santa Luz|PMS|Esgotos|Administracao publica direta|17|408000|||||0||0
+2928109|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|30|2548726|21360|98.44||12.97|76.28|15.48|9173898
+2928406|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|22|1227894|192319|58.23||7.66|0|65.33|3387412
+2928505|Prefeitura Municipal de Santa Teresinha|PMST|Esgotos|Administracao publica direta|1|18000|||||0||0
+2929057|Servico Autonomo de Agua e Esgoto|SAAE|Agua|Autarquia|16|1526711|206433|100||||11.98|3456076
+2930006|Prefeitura Municipal de Sebastiao Laranjeiras|PMSL|Agua|Administracao publica direta|14|212468||96.15||||12.9|0
+2930105|Prefeitura Municipal de Senhor do Bonfim|PMSB|Esgotos|Administracao publica direta|15|391000|||||0||0
+2930154|Aguas Serra do Ramalho Saneamento SPE LTDA|ASR|Agua|Empresa privada|51|1842665|80654|93.51||||21.12|6669867
+2930204|Prefeitura Municipal de Sento Se|PMSS|Agua e Esgoto|Administracao publica direta|71|2302614||39.31||29|0|47.26|4236742
+2930774|Empresa Municipal de Servicos de Agua e Esgoto|EMSAE|Agua e Esgoto|Empresa publica|65|1850649|0|88.51||72.39|0|6.04|3761367
+2930907|Prefeitura Municipal de Tabocas do Brejo Velho|PMTBV|Agua|Administracao publica direta|4|120000||60.11||||10|0
+2931004|Prefeitura Municipal de Tanhacu|PMT|Esgotos|Administracao publica direta|2|33852|||||0||0
+2931202|Servico Autonomo de Agua e Esgotos|SAAE|Agua e Esgoto|Autarquia|16|1388802|19151|60.66||77.52|0|10.32|2733069
+2931301|Prefeitura Municipal de Tapiramuta|PMT|Esgotos|Administracao publica direta|2|27200|||||0||0
+2931509|Prefeitura Municipal de Teofilandia|PMT|Esgotos|Administracao publica direta|2|41540|||||0||0
+2932606|Prefeitura Municipal de Urandi|PMU|Agua e Esgoto|Administracao publica direta|18|1786364||100||34.67|0|14.29|0
+2932903|Servico Autonomo de Agua e Esgoto|SAAE|Agua e Esgoto|Autarquia|184|14174100|384326|84||80|0|55.7|24314220
+2933604|AGUAS DE XIQUE XIQUE SANEAMENTO SPE LTDA|AXXS|Agua e Esgoto|Empresa privada|43|1010491|372486|83.79||9.63|0|74.56|4801620

@@ -7,7 +7,7 @@ Entradas (todas ja coletadas, sem rede):
   saida/painel/obrasgov_*.csv (scripts/coletar_obrasgov_ba.py) e cgu_convenios_ba.csv (scripts/coletar_convenios_cgu_ba.py)
 
 Saidas: painel_municipios.csv, painel_vinculos.csv, painel_remuneracao.csv, painel_serie.csv,
-        painel_obras_federais.csv, painel_referencias.csv
+        painel_obras_federais.csv, painel_referencias.csv, painel_saneamento.csv, painel_empresas_publicas.csv
 
 Regras: ver saida/_apoio_investigacao/ESPEC_painel_v2.md (secao 4). O script PARA com erro se uma conferencia falhar.
 """
@@ -26,6 +26,15 @@ PORTES = ["até 20 mil", "20 a 50 mil", "50 a 100 mil", "100 a 500 mil", "acima 
 CAT = {"E": "Estatutário efetivo", "C": "Celetista", "M": "Comissionado", "T": "Temporário ou contrato"}
 ORG = {"P": "Prefeitura", "A": "Autarquia ou fundação"}
 FATOR_13_33 = 13.33
+TIPO_PREST = {"Administracao publica direta": "Prefeitura (administração direta)", "Autarquia": "Autarquia (SAAE e similares)",
+              "Empresa publica": "Empresa pública", "Sociedade de economia mista com administracao publica": "Sociedade de economia mista",
+              "Empresa privada": "Empresa privada (concessão)"}
+NAT_EMP = {"2011": "Empresa pública", "2038": "Sociedade de economia mista"}
+CNAE_DIV = {"06": "Extração de petróleo e gás natural", "07": "Extração de minerais metálicos", "20": "Fabricação de produtos químicos",
+            "35": "Eletricidade, gás e outras utilidades", "36": "Captação, tratamento e distribuição de água", "42": "Obras de infraestrutura",
+            "52": "Armazenamento e atividades auxiliares dos transportes", "53": "Correio e outros serviços de entrega",
+            "62": "Tecnologia da informação", "64": "Serviços financeiros", "72": "Pesquisa e desenvolvimento científico",
+            "84": "Administração pública, defesa e seguridade social"}
 # Salario minimo por ano de referencia do dado (Lei 4.950-A: 6 SM para 6h; 8,5 SM para 8h)
 SM = {2025: 1518.0, 2026: 1621.0}
 SM_STF = 1212.0  # fev/2022, base congelada pelas ADPFs 53, 149 e 171
@@ -252,6 +261,27 @@ def main():
     else:
         print("  AVISO: convenios CGU ainda nao coletados; colunas ficam vazias")
 
+    # ---------- saneamento (SNIS 2022) e empresas publicas (RAIS 2025) ----------
+    snis = ler_csv(P / "fonte_snis_2022_prestadores_ba.txt", "|")
+    snis_mun = defaultdict(list)
+    for r in snis:
+        if r["cod_ibge"] not in mun:
+            erros.append(f"SNIS: codigo {r['cod_ibge']} fora dos 417 municipios")
+        r["tipo"] = TIPO_PREST[r["natureza"]]
+        snis_mun[r["cod_ibge"]].append(r)
+    emp_src = ler_csv(P / "fonte_rais2025_empresas_publicas_engenharia.txt", "|")
+
+    def efet_mun(c):
+        return sum(v["n"] for v in por_mun.get(c, []) if v["cat"] in ("E", "C"))
+
+    def soma_snis(c, k):
+        vs = [num(r[k]) for r in snis_mun.get(c, []) if num(r[k]) is not None]
+        return round(sum(vs), 2) if vs else None
+
+    def principal(c):
+        rs = snis_mun.get(c, [])
+        return max(rs, key=lambda r: num(r["empregados"]) or 0) if rs else None
+
     # ---------- painel_municipios ----------
     rem_por_mun = defaultdict(list)
     for l in rem_linhas:
@@ -301,6 +331,9 @@ def main():
             "obrasgov_pref_valor_previsto": round(sum(num(p["valor_previsto"]) or 0 for p in pref), 2) if og_proj else None,
             "cgu_vigentes_n": g["n"] if cgu_ok else None, "cgu_vigentes_valor": round(g["valor"], 2) if cgu_ok else None,
             "cgu_vigentes_obras_n": g["obras"] if cgu_ok else None,
+            "saneamento_tipo": (principal(c) or {}).get("tipo"), "saneamento_prestador": (principal(c) or {}).get("prestador"),
+            "saneamento_empregados": soma_snis(c, "empregados"), "saneamento_despesa_pessoal": soma_snis(c, "despesa_pessoal"),
+            "saneamento_investimento": soma_snis(c, "investimento"),
             "custo_adequacao_sem_encargos": custo,
             "custo_pct_rcl": round(custo / rcl * 100, 3) if custo and rcl else (0.0 if custo == 0 else None),
             "custo_pct_margem": round(custo / margem * 100, 1) if custo and margem and margem > 0 else None,
@@ -321,6 +354,49 @@ def main():
                 erros.append(f"valor negativo em {l['municipio']} {k}")
     if len({l["cod_ibge"] for l in mun_linhas}) != 417:
         erros.append("codigos IBGE duplicados ou faltando em painel_municipios")
+    # tabelas novas
+    san_linhas = []
+    for c in sorted(snis_mun):
+        for r in snis_mun[c]:
+            emp = num(r["empregados"])
+            dp = num(r["despesa_pessoal"])
+            san_linhas.append({
+                "cod_ibge": c, "municipio": mun[c]["municipio"], "territorio": terr.get(c, ""), "porte": porte[c], "populacao": pop[c],
+                "prestador": r["prestador"], "sigla": r["sigla"], "tipo_prestador": r["tipo"], "servico": r["servico"],
+                "empregados": emp, "despesa_pessoal_rs": dp,
+                "despesa_por_empregado_rs": round(dp / emp, 0) if dp and emp else None, "investimento_rs": num(r["investimento"]),
+                "atendimento_agua_pct": num(r["atend_agua"]), "coleta_esgoto_pct": num(r["coleta_esgoto"]),
+                "tratamento_esgoto_pct": num(r["trat_esgoto"]), "perdas_agua_pct": num(r["perda_agua"]),
+                "receita_operacional_rs": num(r["receita_operacional"]), "engenheiros_efetivos_celetistas_municipio": efet_mun(c),
+                "ano_ref": 2022,
+            })
+    emp_linhas = []
+    for r in emp_src:
+        c = r["cod_ibge"]
+        if c not in mun:
+            erros.append(f"empresas publicas: codigo {c} fora dos 417 municipios")
+            continue
+        nat = NAT_EMP[r["natureza"]]
+        eh_municipal = r["cnae"] == "36" and any(x["tipo"] in ("Empresa pública", "Sociedade de economia mista") for x in snis_mun.get(c, []))
+        h = num(r["horas"]) or 40.0
+        rem = num(r["rem_mediana"])
+        if r["cat"] in ("M", "T"):
+            fr = "Não se aplica (vínculo precário)"
+        elif rem is None:
+            fr = "Sem remuneração informada"
+        else:
+            fr = "Alcança o piso com a remuneração total (salário-base não levantado)" if rem >= piso(h, 2025) else "Abaixo do piso (remuneração total)"
+        emp_linhas.append({
+            "cod_ibge": c, "municipio": mun[c]["municipio"], "territorio": terr.get(c, ""), "porte": porte[c],
+            "natureza": nat, "ramo_atividade": CNAE_DIV.get(r["cnae"], "Divisão " + r["cnae"]), "modalidade": cbo[r["cbo"]],
+            "categoria": CAT[r["cat"]], "vinculos": int(r["n"]), "remuneracao_total_rais_rs": rem, "jornada_horas": h,
+            "frente_ao_piso": fr,
+            "esfera": "Municipal (confirmada pelo SNIS)" if eh_municipal else "Não identificada (municipal, estadual ou federal)",
+        })
+    if sum(l["vinculos"] for l in emp_linhas) != sum(int(r["n"]) for r in emp_src):
+        erros.append("soma de vinculos de empresas publicas diverge da fonte")
+    if any(l["empregados"] is not None and l["empregados"] < 0 for l in san_linhas):
+        erros.append("empregados negativos no SNIS")
     if erros:
         print("FALHAS NAS CONFERENCIAS:")
         for e in erros[:30]:
@@ -329,6 +405,8 @@ def main():
 
     # ---------- gravacao ----------
     gravar("painel_municipios.csv", list(mun_linhas[0].keys()), mun_linhas)
+    gravar("painel_saneamento.csv", list(san_linhas[0].keys()), san_linhas)
+    gravar("painel_empresas_publicas.csv", list(emp_linhas[0].keys()), emp_linhas)
     gravar("painel_remuneracao.csv", list(rem_linhas[0].keys()), rem_linhas)
     vinc_out = [{
         "cod_ibge": v["cod_ibge"], "municipio": mun[v["cod_ibge"]]["municipio"], "territorio": terr.get(v["cod_ibge"], ""),
