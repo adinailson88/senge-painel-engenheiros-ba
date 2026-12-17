@@ -1,0 +1,8 @@
+.chave_portal_transparencia
+*.key
+__pycache__/
+_site/
+saida/dashboard_417_municipios.html
+saida/_apoio_investigacao/
+saida/painel/painel_*.csv.bak
+desktop.ini

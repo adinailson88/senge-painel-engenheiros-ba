@@ -1,0 +1,79 @@
+name: Atualizar painel
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # toda segunda, 6h UTC (3h em Brasília)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: painel
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Coletar Obrasgov
+        run: |
+          if ! python scripts/coletar_obrasgov_ba.py; then
+            echo "Obrasgov falhou; mantendo a coleta anterior"
+            git checkout -- saida/painel/obrasgov_projetos_ba.csv saida/painel/obrasgov_municipios_ba.csv saida/painel/obrasgov_paralisadas_ba.csv
+          fi
+
+      - name: Coletar convênios da CGU
+        env:
+          CGU_CHAVE: ${{ secrets.CGU_CHAVE }}
+        run: |
+          rm -f saida/painel/cgu_convenios_ba.csv saida/painel/cgu_convenios_ba_feitos.txt
+          python scripts/coletar_convenios_cgu_ba.py || true
+          n=$(sort -u saida/painel/cgu_convenios_ba_feitos.txt 2>/dev/null | grep -c . || true)
+          if [ "${n:-0}" -lt 417 ]; then
+            echo "CGU incompleta (${n:-0} de 417); mantendo a coleta anterior"
+            git checkout -- saida/painel/cgu_convenios_ba.csv saida/painel/cgu_convenios_ba_feitos.txt
+          fi
+
+      - name: Montar dados e gerar o painel
+        run: |
+          python scripts/montar_painel.py
+          python scripts/gerar_dashboard.py
+
+      - name: Guardar os dados atualizados no repositório
+        run: |
+          git config user.name "painel-senge"
+          git config user.email "painel-senge@users.noreply.github.com"
+          git add saida/painel
+          git diff --cached --quiet || git commit -m "Dados atualizados em $(date +%F)"
+          git push || true
+
+      - name: Preparar a página
+        run: |
+          mkdir _site
+          cp saida/dashboard_417_municipios.html _site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: atualizar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pub.outputs.page_url }}
+    steps:
+      - id: pub
+        uses: actions/deploy-pages@v4

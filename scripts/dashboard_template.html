@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Senge Bahia – Engenheiros nas prefeituras da Bahia</title>
+<style>
+:root{--azul:#121E63;--azul2:#0b1440;--verm:#E72B3B;--ink:#1a1a2b;--mut:#5a5f73;--line:#dde1ea;--bg:#f4f6fb;--ok:#1f7a3f;--alerta:#8B1E2F;--c1:#121E63;--c2:#6f7cc4;--c3:#b9bdc9;--c4:#E72B3B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Open Sans',Arial,sans-serif;font-size:14px}
+.top{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;padding:16px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:19px;margin:0;font-weight:700}
+.top .sub{font-size:12.5px;color:#d7ddf5;flex-basis:100%;margin-top:-6px}
+.q{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:var(--azul);font:700 11px/1 Arial,sans-serif;cursor:pointer;padding:0;margin-left:6px;vertical-align:middle;flex:none}
+.q:hover,.q:focus-visible{background:var(--verm);border-color:var(--verm);color:#fff;outline:none}
+.top .q{color:#fff}
+.bar{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:20}
+@media(min-width:900px){.bar{position:sticky;top:0}thead tr.fl th{top:31px}}
+.bar .lbl{font-size:11px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.04em}
+.ms{position:relative}
+.ms>button,.btn,select{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.ms>button:hover,.btn:hover,select:hover{border-color:var(--verm)}
+.ms>button b{color:var(--azul)}
+.ms .pn{display:none;position:absolute;left:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(18,30,99,.18);min-width:250px;max-width:340px;z-index:30;padding:8px}
+.ms.open .pn{display:block}
+.ms .pn .act{display:flex;gap:8px;margin-bottom:6px}
+.ms .pn .act button{font-size:11.5px;padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:#fff;cursor:pointer;color:var(--azul)}
+.ms .pn input[type=text]{width:100%;font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:5px;margin-bottom:6px}
+.ms .lst{max-height:260px;overflow:auto}
+.ms label{display:flex;gap:8px;align-items:center;padding:3px 4px;font-size:13px;cursor:pointer;border-radius:4px}
+.ms label:hover{background:#eef1fb}
+.btn.lim{color:var(--azul);font-weight:600}
+.resumo{margin-left:auto;font-size:12.5px;color:var(--mut)}
+.tabs{background:#fff;border-bottom:1px solid var(--line);padding:0 24px;display:flex;gap:2px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:11px 14px;font:inherit;font-size:13.5px;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--azul);font-weight:700;border-bottom-color:var(--verm)}
+main{padding:18px 24px 40px}
+.sec{display:none}.sec.on{display:block}
+h2{font-size:13px;color:var(--azul);text-transform:uppercase;letter-spacing:.04em;margin:22px 0 10px;display:flex;align-items:center}
+h2:first-child{margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--verm);border-radius:8px;padding:11px 14px}
+.card .l{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center}
+.card .v{font-size:22px;font-weight:700;color:var(--azul);margin-top:3px}
+.card .s{font-size:11.5px;color:var(--mut);margin-top:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.pan{background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 15px}
+.pan h3{font-size:12px;margin:0 0 10px;color:var(--azul);text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center}
+.hb{display:grid;grid-template-columns:minmax(110px,34%) 1fr 96px;gap:8px;align-items:center;margin:5px 0;font-size:12.5px}
+.hb .t{background:#eef1fb;border-radius:4px;height:15px;overflow:hidden}
+.hb .f{height:100%;border-radius:4px}
+.hb .v{font-variant-numeric:tabular-nums;color:var(--azul);font-weight:600;white-space:nowrap;text-align:right}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px;color:var(--mut)}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tools{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.tools .cnt{font-size:12.5px;color:var(--mut)}
+.tools .btn{margin-left:auto;font-size:12px;padding:5px 9px}
+.tw{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+thead tr:first-child th{position:sticky;top:0;background:var(--azul);color:#fff;font-weight:600;cursor:pointer;z-index:2}
+thead tr:first-child th .q{color:#fff;margin-left:4px}
+thead tr.fl th{position:sticky;top:31px;background:#eef1fb;padding:4px 6px;z-index:2;cursor:default}
+thead tr.fl select{width:100%;max-width:170px;font-size:11.5px;padding:3px 4px}
+tbody tr:hover{background:#eef3fc}
+tr.det td{background:#f8f9fd;white-space:normal;padding:8px 14px}
+tr.det table{font-size:12px}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);background:#f0f1f8;color:var(--azul);white-space:nowrap;display:inline-block}
+.tag.ok{background:#eaf7ee;border-color:#bfe5cc;color:var(--ok)}
+.tag.bad{background:#fbe9eb;border-color:#f0bcc2;color:var(--alerta)}
+.tag.mid{background:#fff6e0;border-color:#efd9a0;color:#7a5a00}
+.alert{color:var(--alerta);font-weight:700}
+.nd{color:#9aa0b4}
+.mod{display:none;position:fixed;inset:0;background:rgba(11,20,64,.55);z-index:100;align-items:center;justify-content:center;padding:16px}
+.mod.on{display:flex}
+.mod .bx{background:#fff;border-radius:10px;max-width:620px;max-height:86vh;overflow:auto;padding:20px 24px;box-shadow:0 16px 48px rgba(0,0,0,.35);position:relative}
+.mod h4{margin:0 26px 10px 0;font-size:16px;color:var(--azul)}
+.mod p,.mod li{font-size:13.5px;line-height:1.55;margin:0 0 9px}
+.mod ul{padding-left:20px;margin:0 0 9px}
+.mod .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--mut)}
+footer{padding:0 24px 30px;font-size:12px;color:var(--mut);display:flex;align-items:center}
+.ficha{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 24px;max-width:980px}
+.ficha h1{font-size:20px;color:var(--azul);margin:0 0 2px}
+.ficha h5{font-size:12.5px;color:var(--azul);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.ficha .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 18px}
+.ficha .kv div span{display:block;font-size:10.5px;color:var(--mut);text-transform:uppercase}
+.ficha .kv div b{font-size:15px;color:var(--azul)}
+.vazio{padding:30px;text-align:center;color:var(--mut)}
+.mapa-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:14px}
+.mp-box{position:relative;padding:8px}
+#mp{width:100%;height:auto;max-height:78vh;display:block;touch-action:none;cursor:grab;background:#f7f8fc;border-radius:6px}
+#mp path{stroke:#fff;stroke-width:.7px;vector-effect:non-scaling-stroke;cursor:pointer}
+#mp path.hv{stroke:#121E63;stroke-width:1.4px}#mp path.hv2{stroke:#E72B3B;stroke-width:2px}#mp path.sel{stroke:#000;stroke-width:2.2px}
+.mp-zoom{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:4px;z-index:3}.mp-zoom .btn{width:32px;padding:4px 0;font-size:16px;line-height:1}
+.mp-tt{display:none;position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(18,30,99,.2);padding:7px 10px;font-size:12.5px;max-width:240px;z-index:5}
+.lg{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;padding:4px 6px;border-radius:5px;font-size:13px;cursor:pointer}
+.lg:hover{background:#eef1fb}.lg.on{background:#e3e8fb;outline:1px solid var(--azul)}.lg.off{cursor:default;color:var(--mut)}.lg.off:hover{background:none}
+.lg i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.12)}.lg b{color:var(--azul)}
+.hb.rk{cursor:pointer}.hb.rk:hover{background:#eef1fb}
+@media(max-width:820px){.mapa-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.bar,.tabs,main,.top,footer{padding-left:12px;padding-right:12px}.cards{grid-template-columns:repeat(2,1fr)}.card .v{font-size:18px}.resumo{margin-left:0;flex-basis:100%}.grid2{grid-template-columns:1fr}}
+@media print{.top,.bar,.tabs,footer,.noprint,.q{display:none!important}body{background:#fff}main{padding:0}.sec{display:none!important}#t-ficha{display:block!important}.ficha{border:0;padding:0;max-width:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Engenheiros nas prefeituras da Bahia</h1><button class="q" data-h="sobre" title="Sobre este painel">?</button>
+  <div class="sub">Quadro, remuneração, obras e capacidade fiscal dos 417 municípios · Senge Bahia</div>
+</div>
+<div class="bar" id="bar"></div>
+<div class="tabs" id="tabs"></div>
+<main>
+  <section class="sec" id="t-pan"></section>
+  <section class="sec" id="t-map"></section>
+  <section class="sec" id="t-qua"></section>
+  <section class="sec" id="t-rem"></section>
+  <section class="sec" id="t-obr"></section>
+  <section class="sec" id="t-fis"></section>
+  <section class="sec" id="t-fic"></section>
+</main>
+<footer><span id="atu">Fontes públicas.</span> <button class="q" data-h="fontes" title="Fontes e metodologia">?</button></footer>
+<div class="mod" id="mod"><div class="bx"><button class="x" aria-label="Fechar">×</button><div id="modc"></div></div></div>
+
+<script>
+const D=/*DADOS*/null;
+/* ---------- utilidades ---------- */
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fN=(v,d)=>{d=typeof d==='number'?d:0;return v==null?'–':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const fR=v=>v==null?'–':'R$ '+fN(v,0);
+const fR2=v=>v==null?'–':'R$ '+fN(v,2);
+const fMi=v=>v==null?'–':(Math.abs(v)>=1e9?'R$ '+fN(v/1e9,2)+' bi':Math.abs(v)>=1e6?'R$ '+fN(v/1e6,1)+' mi':Math.abs(v)>=1e3?'R$ '+fN(v/1e3,0)+' mil':'R$ '+fN(v,0));
+const fP=(v,d)=>v==null?'–':fN(v,typeof d==='number'?d:1)+'%';
+const sum=a=>a.reduce((s,x)=>s+(x||0),0);
+const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const uniq=a=>[...new Set(a)];
+const ptSort=(a,b)=>String(a).localeCompare(String(b),'pt-BR');
+const toObj=t=>t.rows.map(r=>{const o={};t.cols.forEach((c,i)=>o[c]=r[i]);return o});
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+function grupo(m){const s=norm(m);
+ if(s.includes('analista de infra'))return 'Analista de infraestrutura e obras';
+ if(s.includes('chefia'))return 'Chefia (formação não confirmada)';
+ if(s.includes('civil'))return 'Civil';
+ if(s.includes('ambiental'))return 'Ambiental';
+ if(s.includes('agronom')||s.includes('agricola'))return 'Agronômica e agrícola';
+ if(s.includes('florestal'))return 'Florestal';
+ if(s.includes('eletric')||s.includes('eletron')||s.includes('telecom'))return 'Elétrica e eletrônica';
+ if(s.includes('mecanic'))return 'Mecânica';
+ if(s.includes('seguranca'))return 'Segurança do trabalho';
+ if(s.includes('producao'))return 'Produção';
+ if(s.includes('agrimens')||s.includes('cartograf'))return 'Agrimensura e cartografia';
+ if(s.includes('pesca'))return 'Pesca';
+ return 'Outras modalidades'}
+const SIT={'Com efetivo ou celetista':'Com efetivo ou celetista','Só precários':'Só comissionados e temporários','Nenhum identificado':'Nenhum identificado'};
+
+/* ---------- dados ---------- */
+const M=toObj(D.mun),R=toObj(D.rem),O=toObj(D.obras);
+const SER=toObj(D.serie),REF=toObj(D.ref);
+const CGU=!!D.meta.cgu_completo;
+const byCod={};M.forEach(m=>byCod[m.cod_ibge]=m);
+R.forEach(r=>{const m=byCod[r.cod_ibge];r.municipio=m.municipio;r.territorio=m.territorio;r.porte=m.porte;r.grupo=grupo(r.modalidade)});
+O.forEach(o=>{const m=byCod[o.cod_ibge];o.municipio=m?m.municipio:'';o.territorio=m?m.territorio:'';o.porte=m?m.porte:''});
+const modMun={};R.forEach(r=>{(modMun[r.cod_ibge]=modMun[r.cod_ibge]||new Set()).add(r.grupo)});
+M.forEach(m=>{m.grupos_txt=[...(modMun[m.cod_ibge]||[])].sort(ptSort).join('; ')||null;m.sem_efetivo=(m.efetivos+m.celetistas)===0});
+const ref=s=>{const r=REF.find(x=>x.referencia.startsWith(s));return r?r.valor:null};
+const PORTES=['até 20 mil','20 a 50 mil','50 a 100 mil','100 a 500 mil','acima de 500 mil'];
+
+/* ---------- estado e filtros globais ---------- */
+const G={territorio:new Set(),porte:new Set(),municipio:new Set(),modalidade:new Set(),situacao:new Set()};
+const ok=(s,v)=>s.size===0||s.has(v);
+function fMun(){return M.filter(m=>ok(G.territorio,m.territorio)&&ok(G.porte,m.porte)&&ok(G.municipio,m.cod_ibge)&&ok(G.situacao,m.situacao_quadro)&&
+  (G.modalidade.size===0||[...G.modalidade].some(x=>modMun[m.cod_ibge]&&modMun[m.cod_ibge].has(x))))}
+function fRem(){const ids=new Set(fMun().map(m=>m.cod_ibge));return R.filter(r=>ids.has(r.cod_ibge)&&ok(G.modalidade,r.grupo))}
+
+/* ---------- ajuda em janela ---------- */
+const H={
+sobre:['Sobre este painel',`<p>Reúne dados públicos sobre os engenheiros que trabalham nas prefeituras baianas: quantos são, que tipo de vínculo têm, quanto recebem e que obras e verbas passam pelas mãos desses municípios.</p><p>O objetivo é dar ao sindicato um retrato único dos 417 municípios para orientar a atuação pelos profissionais de engenharia da Bahia, de todas as modalidades: civil, ambiental, elétrica, mecânica, segurança do trabalho, agronômica, florestal e outras.</p><p>Um traço significa que o dado não foi levantado ou não existe na fonte. Nunca é um zero confirmado.</p>`],
+fontes:['Fontes e metodologia',`<ul><li><b>Quadro de engenheiros:</b> RAIS 2025 (Ministério do Trabalho, via Base dos Dados), vínculos ativos em 31/12 na administração municipal direta e em autarquias e fundações, famílias de ocupação de engenharia da CBO 2002, sem arquitetos nem tecnólogos. Onde há portal da transparência, lei ou edital consultado (Salvador e Itabuna), ele prevalece sobre a RAIS na categoria que cobre.</li><li><b>Série 2021 a 2025:</b> mesma RAIS, ano a ano.</li><li><b>Salário de mercado:</b> Novo Caged (admissões de engenheiros na Bahia).</li><li><b>Pisos:</b> Lei 4.950-A/1966 (6 salários mínimos para 6 horas; 8,5 para 8 horas) e base fixada pelo STF.</li><li><b>Obras e finanças:</b> Siconfi/Tesouro Nacional (DCA 2021 a 2025 e RGF), PNCP, Transferegov, Obrasgov.br e convênios da CGU.</li><li><b>Territórios de identidade:</b> classificação do Governo da Bahia, conforme divulgada pelo DIEESE.</li></ul><p>Limitação: a RAIS só enxerga quem tem vínculo formal declarado pelo município. Prestadores terceirizados e municípios que não declararam aparecem sem engenheiro.</p>`],
+filtros:['Filtros do painel',`<p>Os filtros do topo valem para todas as abas. Em cada lista é possível marcar várias opções. Sem nenhuma marcada, vale tudo.</p><p>Abaixo dos títulos das tabelas há uma lista de escolha por coluna, que refina só aquela tabela. O botão Baixar CSV exporta o que está na tela.</p>`],
+modalidade:['Modalidade',`<p>Agrupa as ocupações da CBO em famílias da engenharia. Um município entra no filtro se tiver pelo menos um vínculo daquela modalidade.</p><p>Em Salvador, o cargo concursado de analista de infraestrutura e obras não identifica a especialidade na fonte pública, por isso aparece como grupo próprio.</p>`],
+situacao:['Situação do quadro',`<ul><li><b>Com efetivo ou celetista:</b> ao menos um engenheiro estatutário concursado ou celetista.</li><li><b>Só comissionados e temporários:</b> há engenheiros, mas nenhum com vínculo estável.</li><li><b>Nenhum identificado:</b> a RAIS e as fontes consultadas não mostram engenheiro no município.</li></ul>`],
+efetivo:['Efetivos, celetistas, comissionados e temporários',`<ul><li><b>Efetivo:</b> estatutário concursado (tipos 30 e 31 da RAIS).</li><li><b>Celetista:</b> contratado pela CLT. Na Bahia são muito poucos.</li><li><b>Comissionado:</b> cargo de livre nomeação.</li><li><b>Temporário ou contratado:</b> contrato por prazo determinado, temporário ou por lei municipal (REDA).</li></ul><p>A hipótese inicial era que a maioria seria CLT. Os dados mostram que não: o vínculo típico fora do concurso é o contrato temporário.</p>`],
+serie:['Evolução 2021 a 2025',`<p>Engenheiros em prefeituras e autarquias municipais baianas, por tipo de vínculo, em 31 de dezembro de cada ano (RAIS). Vale para o estado inteiro e não muda com os filtros.</p><p>Os temporários e contratados cresceram muito mais depressa que os efetivos entre 2021 e 2025.</p>`],
+escada:['Escada salarial',`<p>Medianas da <b>remuneração total</b> declarada na RAIS 2025 (inclui gratificações, não é o salário-base) comparadas com a mediana de admissão no setor privado (Caged) e com os pisos. Cada barra é uma mediana, não a média.</p><p>O piso da Lei 4.950-A em 8 horas é de 8,5 salários mínimos: R$ 12.903 pelo mínimo de 2025 e R$ 13.778,50 pelo de 2026. A base do STF para 8 horas é R$ 10.302.</p>`],
+sitgraf:['Quadro nos municípios filtrados','<p>Quantos municípios do filtro estão em cada situação. É a leitura mais direta de onde faltam engenheiros com vínculo estável.</p>'],
+terrsem:['Municípios sem engenheiro efetivo por território','<p>Conta os municípios, dentro do filtro, que não têm nenhum engenheiro efetivo ou celetista identificado, separados por território de identidade. A parte clara da barra indica o total de municípios do território no filtro.</p>'],
+precario:['% de comissionados e temporários','<p>Participação de comissionados e temporários no total de engenheiros identificados no município. Municípios com 100% não têm nenhum engenheiro estável.</p>'],
+rem:['Remuneração: o que cada número significa',`<ul><li><b>Salário-base:</b> só existe onde foi levantado em portal da transparência, lei ou edital. É o número que a Lei 4.950-A compara.</li><li><b>Remuneração total (RAIS):</b> média do ano declarada pelo município, com gratificações. Serve de indício, não de prova.</li></ul><p>Por isso as classificações têm duas famílias, e a segunda sempre vem rotulada:</p><ul><li><b>Adequada, parcialmente adequada, inadequada:</b> só com salário-base. Adequada alcança o piso. Parcialmente adequada está abaixo do piso, mas igual ou acima das duas medianas (outros cargos de nível superior da prefeitura e engenheiros do mesmo porte). Inadequada está abaixo de tudo.</li><li><b>Abaixo do piso (remuneração total):</b> nem a remuneração total, que é maior que o salário-base, alcança o piso. Isso é prova de que o salário-base também está abaixo.</li><li><b>Indeterminada:</b> a remuneração total passa do piso, mas sem salário-base não dá para concluir.</li></ul><p>Vínculos comissionados e temporários não entram na classificação.</p>`],
+piso:['Piso da Lei 4.950-A',`<p>Seis salários mínimos para jornada de 6 horas e 8,5 para 8 horas. Jornadas abaixo de 30 horas usam piso proporcional ao das 6 horas. Quando a RAIS não informa a jornada, o painel assume 40 horas e marca a linha.</p><p>O piso usa o salário mínimo do ano a que o dado se refere: R$ 1.518 para a RAIS 2025 e R$ 1.621 para levantamentos de 2026.</p>`],
+custo:['Custo anual de adequação',`<p>Diferença entre o piso e o valor comparado, multiplicada pelo número de engenheiros efetivos e por 13,33 (doze salários, 13º e um terço de férias).</p><p>Quando só há remuneração total, o valor é um <b>mínimo estimado</b>, porque o salário-base é menor ou igual a ela. Os encargos patronais não estão incluídos: a diretoria ainda precisa definir o percentual.</p>`],
+obras:['Obras e investimento',`<p><b>Obras empenhadas:</b> elemento de despesa 4.4.90.51 da DCA (Siconfi), média dos anos entregues entre 2021 e 2025.</p><p><b>Por engenheiro efetivo:</b> média anual de obras dividida pelo número de efetivos e celetistas. Mostra o quanto de obra cada engenheiro estável carrega, ou a ausência de engenheiros onde há obra.</p><p><b>Obrasgov:</b> projetos de investimento com recurso federal cujo tomador ou executor é a prefeitura. Paralisadas e inacabadas somam as duas situações.</p>`],
+obrasfed:['Obras federais com problema',`<p>Projetos do Obrasgov.br em situação paralisada, inacabada ou cancelada, com a prefeitura como tomadora ou executora. O motivo só aparece quando o município informou.</p>`],
+semef:['Obras sem engenheiro efetivo','<p>Municípios do filtro sem nenhum engenheiro efetivo ou celetista e com obras empenhadas por ano, em ordem decrescente de valor.</p>'],
+cgu:['Convênios da CGU','<p>Convênios e contratos de repasse com vigência em aberto cujo convenente é a prefeitura, segundo o Portal da Transparência. Os de objeto de obra aparecem em coluna própria.</p>'],
+fiscal:['Capacidade fiscal',`<p>Despesa total com pessoal sobre a receita corrente líquida ajustada (RGF, último período). Limites da Lei de Responsabilidade Fiscal para o Executivo municipal: alerta em 48,6%, prudencial em 51,3% e máximo em 54%.</p><p>Valores acima de 100% quase sempre indicam erro de preenchimento do município no RGF, e não situação real. Esses casos ficam à parte, como dado a conferir, e fora dos gráficos.</p>`],
+margem:['Margem até o limite prudencial','<p>Quanto a despesa com pessoal ainda pode crescer antes de chegar a 51,3% da receita. Negativa significa que o município já passou do limite prudencial.</p>'],
+custopct:['Custo frente à receita e à margem','<p>O custo anual de adequação (sem encargos) dividido pela receita corrente líquida e pela margem até o limite prudencial. Mostra se o reajuste caberia no orçamento sem romper o limite da LRF.</p>'],
+ficha:['Ficha do município','<p>Resumo imprimível. Escolha o município na lista e use Imprimir ou salvar em PDF. Reúne quadro, remuneração, obras e situação fiscal com as mesmas regras das demais abas.</p>']
+};
+function abrir(k){const h=H[k];if(!h)return;document.getElementById('modc').innerHTML='<h4>'+esc(h[0])+'</h4>'+h[1];document.getElementById('mod').classList.add('on')}
+document.addEventListener('click',e=>{const q=e.target.closest('.q');if(q&&q.dataset.h){e.stopPropagation();abrir(q.dataset.h);return}
+ if(e.target.id==='mod'||e.target.closest('.x'))document.getElementById('mod').classList.remove('on');
+ document.querySelectorAll('.ms.open').forEach(m=>{if(!m.contains(e.target))m.classList.remove('open')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('mod').classList.remove('on')});
+const Q=k=>'<button class="q" data-h="'+k+'" title="Explicação">?</button>';
+
+/* ---------- componentes ---------- */
+function Multi(host,o){const w=document.createElement('div');w.className='ms';host.appendChild(w);
+ let busca='';
+ function draw(){const opts=o.options();const n=o.sel.size;
+  w.innerHTML='<button type="button">'+esc(o.label)+': <b>'+(n?n+' selecionado'+(n>1?'s':''):'todos')+'</b> ▾</button><div class="pn"><div class="act"><button type="button" data-a="all">Marcar todos</button><button type="button" data-a="none">Limpar</button></div>'+(o.search?'<input type="text" placeholder="Buscar na lista">':'')+'<div class="lst"></div></div>';
+  const lst=w.querySelector('.lst');
+  lst.innerHTML=opts.filter(x=>!busca||norm(x.label).includes(norm(busca))).map(x=>'<label><input type="checkbox" value="'+esc(x.v)+'"'+(o.sel.has(x.v)?' checked':'')+'> '+esc(x.label)+'</label>').join('');
+  w.querySelector('button').onclick=e=>{e.stopPropagation();const open=w.classList.contains('open');document.querySelectorAll('.ms.open').forEach(m=>m.classList.remove('open'));if(!open)w.classList.add('open')};
+  w.querySelector('.pn').onclick=e=>e.stopPropagation();
+  w.querySelectorAll('.act button').forEach(b=>b.onclick=()=>{o.sel.clear();if(b.dataset.a==='all')opts.forEach(x=>o.sel.add(x.v));o.change();keep()});
+  lst.querySelectorAll('input').forEach(i=>i.onchange=()=>{const v=o.num?Number(i.value):i.value;i.checked?o.sel.add(v):o.sel.delete(v);o.change();keep()});
+  const s=w.querySelector('input[type=text]');if(s){s.value=busca;s.oninput=()=>{busca=s.value;keep(true)}}}
+ function keep(foco){const open=w.classList.contains('open');const sc=w.querySelector('.lst')?w.querySelector('.lst').scrollTop:0;draw();if(open)w.classList.add('open');w.querySelector('.lst').scrollTop=sc;if(foco){const s=w.querySelector('input[type=text]');if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length)}}}
+ draw();return{redraw:keep}}
+
+function csvDown(nome,cols,rows){const cab=cols.map(c=>c.label).join(';');
+ const corpo=rows.map(r=>cols.map(c=>{const v=r[c.k];if(v==null)return'';if(typeof v==='number')return String(v).replace('.',',');return'"'+String(v).replace(/"/g,'""')+'"'}).join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+cab+'\n'+corpo],{type:'text/csv;charset=utf-8'}));a.download=nome+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+function Tbl(host,cfg){const st={sort:cfg.sort||null,f:{}};let cur=[];
+ host.innerHTML='<div class="tools"><span class="cnt"></span><button class="btn" type="button">Baixar CSV</button></div><div class="tw"><table><thead></thead><tbody></tbody></table></div>';
+ const th=host.querySelector('thead'),tb=host.querySelector('tbody'),cnt=host.querySelector('.cnt');
+ host.querySelector('.btn').onclick=()=>csvDown(cfg.csv,cfg.cols,cur);
+ const base=()=>cfg.rows();
+ function opts(c,rows){if(c.bins)return c.bins.map((b,i)=>'<option value="'+i+'">'+esc(b[0])+'</option>').join('')+'<option value="nd">Sem dado</option>';
+  const vs=uniq(rows.map(r=>r[c.k])).filter(v=>v!=null).sort(ptSort);return vs.map(v=>'<option value="'+esc(v)+'">'+esc(c.opt?c.opt(v):v)+'</option>').join('')+(rows.some(r=>r[c.k]==null)?'<option value="nd">Sem dado</option>':'')}
+ function head(){const rows=base();
+  th.innerHTML='<tr>'+cfg.cols.map(c=>'<th class="'+(c.num?'n':'')+'" data-k="'+c.k+'">'+esc(c.label)+(c.help?Q(c.help):'')+(st.sort&&st.sort[0]===c.k?(st.sort[1]>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr><tr class="fl">'+cfg.cols.map(c=>'<th>'+((c.cat||c.bins)?'<select data-k="'+c.k+'"><option value="">Todos</option>'+opts(c,rows)+'</select>':'')+'</th>').join('')+'</tr>';
+  th.querySelectorAll('tr:first-child th').forEach(h=>h.onclick=e=>{if(e.target.closest('.q'))return;const k=h.dataset.k;st.sort=(st.sort&&st.sort[0]===k)?[k,-st.sort[1]]:[k,1];head();draw()});
+  th.querySelectorAll('select').forEach(s=>{s.value=st.f[s.dataset.k]||'';s.onchange=()=>{st.f[s.dataset.k]=s.value;draw()}})}
+ function pass(c,r,val){const v=r[c.k];if(val==='nd')return v==null;if(c.bins){const b=c.bins[+val];return v!=null&&v>=b[1]&&v<b[2]}return String(v)===val}
+ function draw(){let rows=base();const tot=rows.length;
+  cfg.cols.forEach(c=>{const val=st.f[c.k];if(val)rows=rows.filter(r=>pass(c,r,val))});
+  if(st.sort){const[k,d]=st.sort;rows=rows.slice().sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(typeof x==='number'?x-y:ptSort(x,y))*d})}
+  cur=rows;cnt.textContent=rows.length===tot?tot+' linhas':rows.length+' de '+tot+' linhas';
+  tb.innerHTML=rows.map((r,i)=>'<tr data-i="'+i+'">'+cfg.cols.map(c=>{const v=r[c.k];const t=c.fmt?c.fmt(v,r):(v==null?'<span class="nd">–</span>':esc(v));return'<td class="'+(c.num?'n':'')+'">'+t+'</td>'}).join('')+'</tr>').join('')||'<tr><td colspan="'+cfg.cols.length+'" class="vazio">Nenhuma linha com esses filtros.</td></tr>';
+  if(cfg.expand)tb.querySelectorAll('tr[data-i]').forEach(tr=>{tr.style.cursor='pointer';tr.onclick=()=>{const n=tr.nextElementSibling;if(n&&n.classList.contains('det')){n.remove();return}const d=document.createElement('tr');d.className='det';d.innerHTML='<td colspan="'+cfg.cols.length+'">'+cfg.expand(cur[+tr.dataset.i])+'</td>';tr.after(d)}})}
+ return{refresh(){st.f={};head();draw()}}}
+
+function cards(a){return'<div class="cards">'+a.map(c=>'<div class="card"><div class="l">'+esc(c[0])+(c[3]?Q(c[3]):'')+'</div><div class="v">'+c[1]+'</div>'+(c[2]?'<div class="s">'+c[2]+'</div>':'')+'</div>').join('')+'</div>'}
+function hbars(items,o){o=o||{};const mx=o.max||Math.max(1,...items.map(i=>i.v||0));
+ return items.map(i=>'<div class="hb"><div>'+esc(i.l)+'</div><div class="t"><div class="f" style="width:'+Math.max(0,(i.v||0)/mx*100)+'%;background:'+(i.c||'var(--azul)')+'"></div></div><div class="v">'+(i.t!=null?i.t:fN(i.v))+'</div></div>').join('')||'<div class="vazio">Sem dados no filtro.</div>'}
+const pan=(t,h,body)=>'<div class="pan"><h3>'+esc(t)+(h?Q(h):'')+'</h3>'+body+'</div>';
+const sitTag=s=>'<span class="tag '+(s==='Com efetivo ou celetista'?'ok':s==='Nenhum identificado'?'bad':'mid')+'">'+esc(SIT[s]||s)+'</span>';
+const clsTag=c=>{if(!c)return'<span class="nd">–</span>';const k=c.startsWith('Adequada')?'ok':c.startsWith('Parcial')?'mid':(c.startsWith('Inadequada')||c.startsWith('Abaixo'))?'bad':'';return'<span class="tag '+k+'">'+esc(c)+'</span>'};
+
+/* faixas para filtros por coluna */
+const B=(...a)=>a.map(x=>[x[0],x[1],x[2]]);
+const BC=B(['0',0,1],['1',1,2],['2 a 5',2,6],['6 a 10',6,11],['mais de 10',11,1e18]);
+const BP=B(['0%',0,0.0001],['até 50%',0.0001,50],['50% a menos de 100%',50,100],['100%',100,100.0001]);
+const B10=B(['0',0,0.0001],['até 1',0.0001,1],['1 a 3',1,3],['mais de 3',3,1e9]);
+const BRS=B(['até R$ 1 mi',0,1e6],['R$ 1 a 5 mi',1e6,5e6],['R$ 5 a 20 mi',5e6,2e7],['mais de R$ 20 mi',2e7,1e18]);
+const BSAL=B(['até R$ 3.000',0,3000],['R$ 3.000 a 5.000',3000,5000],['R$ 5.000 a 8.000',5000,8000],['R$ 8.000 a 12.000',8000,12000],['acima de R$ 12.000',12000,1e12]);
+const BHAB=B(['até R$ 500',0,500],['R$ 500 a 1.500',500,1500],['R$ 1.500 a 3.000',1500,3000],['mais de R$ 3.000',3000,1e18]);
+const BDTP=B(['até 48,6%',0,48.6],['48,6% a 51,3%',48.6,51.3],['51,3% a 54%',51.3,54],['54% a 100%',54,100.0001],['acima de 100% (conferir)',100.0001,1e9]);
+const BMAR=B(['negativa',-1e18,0],['até R$ 5 mi',0,5e6],['R$ 5 a 20 mi',5e6,2e7],['mais de R$ 20 mi',2e7,1e18]);
+const BCUS=B(['zero',0,0.01],['até R$ 100 mil',0.01,1e5],['R$ 100 a 500 mil',1e5,5e5],['mais de R$ 500 mil',5e5,1e18]);
+const BPCT=B(['zero',0,0.0001],['até 0,5%',0.0001,0.5],['0,5% a 2%',0.5,2],['mais de 2%',2,1e9]);
+const BVAL=BRS;
+
+/* ---------- filtros globais (barra) ---------- */
+const bar=document.getElementById('bar');
+function mkBar(){bar.innerHTML='<span class="lbl">Filtros</span>'+Q('filtros');
+ const mk=(label,sel,options,extra)=>Multi(bar,Object.assign({label,sel,options,change:upd},extra||{}));
+ mk('Território',G.territorio,()=>uniq(M.map(m=>m.territorio)).sort(ptSort).map(v=>({v,label:v})));
+ mk('Porte',G.porte,()=>PORTES.map(v=>({v,label:v})));
+ mk('Município',G.municipio,()=>M.slice().sort((a,b)=>ptSort(a.municipio,b.municipio)).map(m=>({v:m.cod_ibge,label:m.municipio})),{num:true,search:true});
+ mk('Modalidade',G.modalidade,()=>uniq(R.map(r=>r.grupo)).sort(ptSort).map(v=>({v,label:v})));
+ bar.insertAdjacentHTML('beforeend',Q('modalidade'));
+ mk('Situação do quadro',G.situacao,()=>Object.keys(SIT).map(v=>({v,label:SIT[v]})));
+ bar.insertAdjacentHTML('beforeend',Q('situacao')+'<button class="btn lim" type="button" id="limpar">Limpar filtros</button><span class="resumo" id="resumo"></span>');
+ document.getElementById('limpar').onclick=()=>{Object.values(G).forEach(s=>s.clear());bar.innerHTML='';mkBar();upd()}}
+
+/* ---------- abas ---------- */
+const TABS=[];let atual=null;
+function tab(id,label,o){TABS.push(Object.assign({id,label},o))}
+function ativar(id){atual=id;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+ document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='t-'+id));const t=TABS.find(x=>x.id===id);if(t&&!t.ok){t.init();t.ok=true}if(t)t.upd()}
+function upd(){const n=fMun().length;document.getElementById('resumo').textContent=n+' de '+M.length+' municípios no filtro';const t=TABS.find(x=>x.id===atual);if(t)t.upd()}
+
+/* ===== Panorama ===== */
+tab('pan','Panorama',{init(){document.getElementById('t-pan').innerHTML='<div id="p-cards"></div><h2>Evolução e salários</h2><div class="grid2" id="p-g1"></div><h2>Onde estão as lacunas</h2><div class="grid2" id="p-g2"></div>'},
+upd(){const ms=fMun(),tot=sum(ms.map(m=>m.total_engenheiros)),pre=sum(ms.map(m=>m.comissionados+m.temporarios)),ef=sum(ms.map(m=>m.efetivos)),sem=ms.filter(m=>m.sem_efetivo);
+ document.getElementById('p-cards').innerHTML=cards([
+  ['Municípios no filtro',fN(ms.length),'de '+M.length+' na Bahia'],
+  ['Com engenheiro efetivo ou celetista',fN(ms.length-sem.length),fP(ms.length?(ms.length-sem.length)/ms.length*100:null,0)+' dos municípios do filtro','efetivo'],
+  ['Sem engenheiro estável',fN(sem.length),'nenhum efetivo nem celetista'],
+  ['Engenheiros identificados',fN(tot),fN(ef)+' efetivos'],
+  ['Comissionados e temporários',fP(tot?pre/tot*100:null,0),fN(pre)+' de '+fN(tot)+' vínculos','efetivo'],
+  ['Obras por ano onde não há engenheiro estável',fMi(sum(sem.map(m=>m.obras_media_2021_2025))),'média 2021 a 2025, empenhadas','obras']]);
+ const anos=uniq(SER.map(s=>s.ano)).sort(),cats=['Estatutário efetivo','Celetista','Comissionado','Temporário ou contrato'],cor=['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+ const tots=anos.map(a=>sum(SER.filter(s=>s.ano===a).map(s=>s.vinculos))),mx=Math.max(...tots),W=560,Ht=250,bw=64,gap=(W-60-bw*anos.length)/(anos.length-1);
+ let svg='<svg viewBox="0 0 '+W+' '+(Ht+34)+'" width="100%" role="img" aria-label="Engenheiros por tipo de vínculo, 2021 a 2025">';
+ anos.forEach((a,i)=>{let y=Ht;const x=40+i*(bw+gap);cats.forEach((c,j)=>{const v=(SER.find(s=>s.ano===a&&s.categoria===c)||{}).vinculos||0;const h=v/mx*(Ht-24);y-=h;svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" fill="'+cor[j]+'"/>'+(h>15?'<text x="'+(x+bw/2)+'" y="'+(y+h/2+4)+'" text-anchor="middle" font-size="11" fill="'+(j===1||j===2?'#1a1a2b':'#fff')+'">'+v+'</text>':'')});
+  svg+='<text x="'+(x+bw/2)+'" y="'+(y-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#121E63">'+tots[i]+'</text><text x="'+(x+bw/2)+'" y="'+(Ht+18)+'" text-anchor="middle" font-size="12" fill="#5a5f73">'+a+'</text>'});
+ svg+='</svg><div class="leg">'+cats.map((c,j)=>'<span><i style="background:'+cor[j]+'"></i>'+c+'</span>').join('')+'</div>';
+ const ef25=sum(SER.filter(s=>s.ano===2025&&s.categoria==='Estatutário efetivo').map(s=>s.vinculos)),t21=sum(SER.filter(s=>s.ano===2021&&s.categoria==='Temporário ou contrato').map(s=>s.vinculos)),t25=sum(SER.filter(s=>s.ano===2025&&s.categoria==='Temporário ou contrato').map(s=>s.vinculos));
+ const rm=c=>(SER.find(s=>s.ano===2025&&s.categoria===c)||{}).remuneracao_mediana_rs;
+ const esc1=[{l:'Temporário ou contratado (RAIS 2025)',v:rm('Temporário ou contrato'),c:'var(--c4)'},{l:'Comissionado (RAIS 2025)',v:rm('Comissionado'),c:'var(--c3)'},{l:'Efetivo (RAIS 2025)',v:rm('Estatutário efetivo'),c:'var(--c1)'},{l:'Setor privado, admissões (Caged 2025)',v:ref('Mediana de salário de admissão de engenheiro no setor privado, BA, 2025'),c:'var(--c2)'},{l:'Base do STF, 8 horas',v:ref('Base STF, 8h'),c:'#8a8fa8'},{l:'Piso Lei 4.950-A, 8 horas (2025)',v:ref('Piso Lei 4.950-A, 8h, 2025'),c:'#4a4f68'},{l:'Piso Lei 4.950-A, 8 horas (2026)',v:ref('Piso Lei 4.950-A, 8h, 2026'),c:'#2a2f48'}].map(x=>Object.assign(x,{t:fR(x.v)}));
+ document.getElementById('p-g1').innerHTML=pan('Engenheiros por tipo de vínculo, Bahia','serie',svg+'<p style="font-size:12.5px;color:var(--mut);margin:8px 0 0">Efetivos: '+fN(ef25)+' em 2025. Temporários e contratados: de '+fN(t21)+' em 2021 para '+fN(t25)+' em 2025.</p>')+pan('Escada salarial: medianas','escada',hbars(esc1,{max:14500}));
+ const cs={};ms.forEach(m=>cs[m.situacao_quadro]=(cs[m.situacao_quadro]||0)+1);
+ document.getElementById('p-g2').innerHTML=pan('Situação do quadro nos municípios filtrados','sitgraf',hbars(Object.keys(SIT).map(k=>({l:SIT[k],v:cs[k]||0,c:k==='Com efetivo ou celetista'?'var(--ok)':k==='Nenhum identificado'?'var(--alerta)':'#c99a00'})),{max:ms.length||1}))+
+  pan('Municípios sem engenheiro estável, por território','terrsem',(()=>{const t={};ms.forEach(m=>{const o=t[m.territorio]=t[m.territorio]||{n:0,s:0};o.n++;if(m.sem_efetivo)o.s++});return hbars(Object.entries(t).sort((a,b)=>b[1].s-a[1].s).slice(0,14).map(([k,o])=>({l:k,v:o.s,t:o.s+' de '+o.n,c:'var(--verm)'})),{max:Math.max(1,...Object.values(t).map(o=>o.n))})})())}});
+
+/* ===== Mapa ===== */
+const MAP=D.mapa;
+const SEQ=['#dfe4f8','#a7b3e6','#6f81cf','#3a4ea8','#121E63'],RED=['#fbe1e4','#f3b0b8','#e8707c','#c8283a','#7a1220'],CINZA='#cfd3df';
+const escolha=(a,n)=>n===a.length?a:n===4?[a[0],a[1],a[3],a[4]]:n===3?[a[0],a[2],a[4]]:a;
+function ind(id,g,l,get,bins,pal,fmt,nulo,foco,ajuda,verde){const cores=escolha(pal,bins.length);
+ return{id,g,l,num:true,get,bins,fmt,nulo,foco,ajuda,classes:bins.map((b,i)=>({l:b[0],c:cores[i]})),cls:m=>{const v=get(m);if(v==null)return-1;const i=bins.findIndex(b=>v>=b[1]&&v<b[2]);return i}}}
+const IND=[
+{id:'situacao',g:'Quadro de engenheiros',l:'Situação do quadro',num:false,get:m=>SIT[m.situacao_quadro],fmt:v=>v,foco:2,
+ classes:[{l:'Com efetivo ou celetista',c:'#1f7a3f'},{l:'Só comissionados e temporários',c:'#e0a800'},{l:'Nenhum identificado',c:'#8B1E2F'}],
+ cls:m=>['Com efetivo ou celetista','Só precários','Nenhum identificado'].indexOf(m.situacao_quadro),
+ ajuda:'<p>Mostra se o município tem pelo menos um engenheiro com vínculo estável (estatutário concursado ou celetista).</p><p>Vermelho: nenhum engenheiro identificado nas fontes. Amarelo: há engenheiros, mas só comissionados ou temporários. Verde: há ao menos um com vínculo estável.</p>'},
+ind('efetivos','Quadro de engenheiros','Engenheiros efetivos e celetistas',m=>m.efetivos+m.celetistas,B(['nenhum',0,1],['1',1,2],['2 a 5',2,6],['6 a 10',6,11],['mais de 10',11,1e18]),SEQ,v=>fN(v),'',0,'<p>Número de engenheiros com vínculo estável no município. Quanto mais escuro, mais engenheiros.</p>'),
+ind('por10mil','Quadro de engenheiros','Efetivos por 10 mil habitantes',m=>m.efetivos_por_10mil_hab,B(['nenhum',0,0.0001],['até 1',0.0001,1],['1 a 3',1,3],['mais de 3',3,1e9]),SEQ,v=>fN(v,2),'',0,'<p>Engenheiros efetivos divididos pela população, por 10 mil habitantes. Permite comparar municípios de tamanhos diferentes: um engenheiro em um município de 5 mil habitantes pesa mais do que em um de 500 mil.</p>'),
+ind('precario','Quadro de engenheiros','% de comissionados e temporários',m=>m.pct_precario,B(['0%',0,0.0001],['até 50%',0.0001,50],['50% a menos de 100%',50,100],['100%',100,100.0001]),RED.slice(0,4).map((c,i)=>RED[i+1]),v=>fP(v,0),'sem engenheiro identificado',3,'<p>Parte dos engenheiros do município que não tem vínculo estável. Em 100%, todos os engenheiros são comissionados ou temporários. Municípios em cinza não têm nenhum engenheiro identificado.</p>'),
+ind('remef','Remuneração','Remuneração mediana dos efetivos (RAIS)',m=>m.rem_mediana_efetivos_rais,BSAL,SEQ,v=>fR(v),'sem efetivo com remuneração informada',0,'<p>Mediana da remuneração total declarada na RAIS 2025 para os engenheiros efetivos do município. Não é salário-base: inclui gratificações. Quanto mais escuro, maior a remuneração.</p>'),
+ind('custo','Remuneração','Custo anual para alcançar o piso',m=>m.custo_adequacao_sem_encargos,BCUS,RED,v=>fMi(v),'sem remuneração informada',3,'<p>Estimativa por baixo do que o município gastaria por ano para levar os engenheiros efetivos ao piso da Lei 4.950-A, sem encargos patronais. Cinza: não há remuneração informada para calcular.</p>'),
+ind('obras','Obras e investimento','Obras empenhadas por ano',m=>m.obras_media_2021_2025,BRS,SEQ,v=>fMi(v),'sem dado da DCA',3,'<p>Média anual das despesas com obras (elemento 4.4.90.51 da DCA) entre 2021 e 2025. Quanto mais escuro, mais obra.</p>'),
+ind('obraefe','Obras e investimento','Obras por ano, por engenheiro efetivo',m=>m.obras_por_efetivo,BRS,RED,v=>fMi(v),'sem engenheiro efetivo ou sem dado',3,'<p>Obras anuais divididas pelo número de efetivos e celetistas. Quanto mais vermelho, mais obra por engenheiro estável. Cinza: não há engenheiro estável para dividir, ou falta o dado.</p>'),
+ind('paral','Obras e investimento','Obras federais paralisadas ou inacabadas',m=>m.obrasgov_pref_paralisadas,B(['nenhuma',0,1],['1',1,2],['2 ou mais',2,1e9]),RED.slice(0,3).map((c,i)=>[RED[0],RED[2],RED[4]][i]),v=>fN(v),'',2,'<p>Quantidade de projetos do Obrasgov.br nas situações paralisada ou inacabada, com a prefeitura como tomadora ou executora.</p>'),
+(()=>{const o=ind('lrf','Capacidade fiscal','Despesa com pessoal sobre a receita',m=>m.dtp_pct_rcl,BDTP,['#2f8a4f','#e0a800','#d9731a','#8B1E2F','#8a8fa8'],v=>fP(v),'sem dado do RGF',3,'<p>Despesa com pessoal sobre a receita corrente líquida. Verde: abaixo de 48,6%. Amarelo: alerta. Laranja: prudencial. Vinho: acima de 54%. Cinza: acima de 100%, provável erro de preenchimento do município no RGF, a conferir.</p>');o.classes=[{l:'até 48,6%',c:'#2f8a4f'},{l:'48,6% a 51,3% (alerta)',c:'#e0a800'},{l:'51,3% a 54% (prudencial)',c:'#d9731a'},{l:'acima de 54%',c:'#8B1E2F'},{l:'acima de 100% (a conferir)',c:'#8a8fa8'}];return o})()
+];
+const USO='<p>Cada município é pintado conforme o indicador escolhido em Colorir por. Os filtros do topo valem aqui: municípios fora do filtro ficam apagados.</p><ul><li>Passe o mouse para ver o valor. Clique para abrir o resumo ao lado e a ficha completa.</li><li>Ao passar o mouse, os municípios do mesmo território de identidade ganham contorno escuro.</li><li>Clique em uma faixa da legenda para destacar só aquela faixa. Clique de novo para voltar.</li><li>Use os botões de mais e menos para ampliar, arraste o mapa para movê-lo, ou dê dois cliques para aproximar. Com a tecla Ctrl, a roda do mouse também amplia.</li></ul>';
+IND.forEach(i=>{H['ind_'+i.id]=[i.l,i.ajuda+'<p><b>Como ler o mapa</b></p>'+USO]});
+let mpI=IND[0],mpSel=null,mpIso=null,mpVB=null,mpTT;
+const terrIdx={};const TERR_LIST=uniq(M.map(m=>m.territorio)).sort(ptSort);TERR_LIST.forEach((t,i)=>terrIdx[t]=i);
+tab('map','Mapa',{init(){const el=document.getElementById('t-map');
+ el.innerHTML='<div class="tools"><label style="font-size:12px;font-weight:700;color:var(--azul);text-transform:uppercase">Colorir por</label><select id="mp-s">'+[...new Set(IND.map(i=>i.g))].map(g=>'<optgroup label="'+g+'">'+IND.filter(i=>i.g===g).map(i=>'<option value="'+i.id+'">'+i.l+'</option>').join('')+'</optgroup>').join('')+'</select><span id="mp-q"></span><span style="margin-left:auto"></span></div><div id="mp-lei" style="font-size:14px;color:var(--azul);font-weight:600;margin:4px 0 10px"></div>'+
+ '<div class="mapa-grid"><div class="pan mp-box"><div class="mp-zoom"><button type="button" class="btn" data-z="1.5" aria-label="Aproximar">+</button><button type="button" class="btn" data-z="0.67" aria-label="Afastar">−</button><button type="button" class="btn" data-z="0" aria-label="Ver o estado todo">⟲</button></div><svg id="mp" viewBox="'+MAP.vb.join(' ')+'" role="img" aria-label="Mapa dos municípios da Bahia">'+M.map(m=>'<path d="'+(MAP.paths[m.cod_ibge]||'')+'" data-c="'+m.cod_ibge+'" data-t="'+terrIdx[m.territorio]+'"/>').join('')+'</svg><div id="mp-tt" class="mp-tt"></div></div>'+
+ '<div><div class="pan"><h3>Legenda<span id="mp-lq"></span></h3><div id="mp-leg"></div></div><div class="pan" style="margin-top:12px" id="mp-info"></div><div class="pan" style="margin-top:12px" id="mp-rk"></div></div></div>';
+ document.getElementById('mp-q').innerHTML=Q('ind_'+mpI.id);
+ const svg=document.getElementById('mp');mpTT=document.getElementById('mp-tt');mpVB=MAP.vb.slice();
+ document.getElementById('mp-s').onchange=e=>{mpI=IND.find(i=>i.id===e.target.value);mpIso=null;document.getElementById('mp-q').innerHTML=Q('ind_'+mpI.id);this.upd()};
+ const setVB=()=>svg.setAttribute('viewBox',mpVB.map(x=>Math.round(x*10)/10).join(' '));
+ const zoom=(f,cx,cy)=>{if(!f){mpVB=MAP.vb.slice();setVB();return}const w=Math.max(60,Math.min(MAP.vb[2],mpVB[2]/f)),h=w*MAP.vb[3]/MAP.vb[2];cx=cx==null?mpVB[0]+mpVB[2]/2:cx;cy=cy==null?mpVB[1]+mpVB[3]/2:cy;
+  mpVB=[cx-(cx-mpVB[0])*w/mpVB[2],cy-(cy-mpVB[1])*h/mpVB[3],w,h];setVB()};
+ el.querySelectorAll('.mp-zoom button').forEach(b=>b.onclick=()=>zoom(+b.dataset.z));
+ const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+ svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const p=pt(e);zoom(e.deltaY<0?1.25:0.8,p.x,p.y)},{passive:false});
+ svg.addEventListener('dblclick',e=>{const p=pt(e);zoom(1.8,p.x,p.y)});
+ let drag=null,moved=false;
+ svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vb:mpVB.slice()};moved=false});
+ svg.addEventListener('pointermove',e=>{if(drag&&e.buttons){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(moved){if(!svg.hasPointerCapture(e.pointerId))svg.setPointerCapture(e.pointerId);const r=svg.getBoundingClientRect();mpVB=[drag.vb[0]-dx*drag.vb[2]/r.width,drag.vb[1]-dy*drag.vb[3]/r.height,drag.vb[2],drag.vb[3]];setVB();mpTT.style.display='none';return}}
+  const t=e.target.closest('path');if(!t){mpTT.style.display='none';svg.querySelectorAll('.hv').forEach(x=>x.classList.remove('hv'));return}
+  const m=byCod[t.dataset.c];const ci=mpI.cls(m);const r=svg.parentNode.getBoundingClientRect();
+  mpTT.innerHTML='<b>'+esc(m.municipio)+'</b><br>'+esc(m.territorio)+'<br>'+esc(mpI.l)+': <b>'+(ci<0?esc(mpI.nulo||'sem dado'):esc(mpI.get(m)!=null?mpI.fmt(mpI.get(m)):''))+'</b><br>Efetivos e celetistas: '+fN(m.efetivos+m.celetistas)+' · total de engenheiros: '+fN(m.total_engenheiros);
+  mpTT.style.display='block';mpTT.style.left=Math.min(e.clientX-r.left+14,r.width-250)+'px';mpTT.style.top=(e.clientY-r.top+14)+'px';
+  const ti=t.dataset.t;svg.querySelectorAll('.hv').forEach(x=>x.classList.remove('hv'));svg.querySelectorAll('path[data-t="'+ti+'"]').forEach(x=>x.classList.add('hv'));t.classList.add('hv2')});
+ svg.addEventListener('pointerup',()=>{drag=null});
+ svg.addEventListener('pointerleave',()=>{mpTT.style.display='none';svg.querySelectorAll('.hv,.hv2').forEach(x=>x.classList.remove('hv','hv2'))});
+ svg.addEventListener('pointerout',e=>{const t=e.target.closest('path');if(t)t.classList.remove('hv2')});
+ svg.addEventListener('click',e=>{if(moved){moved=false;return}const el=document.elementFromPoint(e.clientX,e.clientY),t=(el&&el.closest&&el.closest('#mp path'))||e.target.closest('path');mpSel=t?Number(t.dataset.c):null;this.upd()})},
+upd(){const ms=fMun(),ids=new Set(ms.map(m=>m.cod_ibge)),I=mpI,svg=document.getElementById('mp');document.getElementById('mp-s').value=I.id;
+ const cont=I.classes.map(()=>0);let nulo=0;
+ svg.querySelectorAll('path').forEach(p=>{const m=byCod[p.dataset.c],dentro=ids.has(m.cod_ibge),ci=I.cls(m);
+  if(dentro){if(ci<0)nulo++;else cont[ci]++}
+  const iso=mpIso==null||(mpIso==='nulo'?ci<0:ci===mpIso);
+  p.setAttribute('fill',!dentro?'#eceef5':(ci<0?CINZA:I.classes[ci].c));p.setAttribute('opacity',!dentro?'.55':(iso?'1':'.18'));
+  p.classList.toggle('sel',mpSel===m.cod_ibge)});
+ if(mpSel){const s=svg.querySelector('path[data-c="'+mpSel+'"]');if(s)svg.appendChild(s)}
+ const tot=ms.length,f=I.classes[I.foco];
+ document.getElementById('mp-lei').textContent=f?cont[I.foco]+' de '+tot+' municípios ('+fN(tot?cont[I.foco]/tot*100:0)+'%): '+I.l+' → '+f.l:'';
+ document.getElementById('mp-leg').innerHTML=I.classes.map((c,i)=>'<div class="lg'+(mpIso===i?' on':'')+'" data-i="'+i+'"><i style="background:'+c.c+'"></i><span>'+esc(c.l)+'</span><b>'+cont[i]+'</b></div>').join('')+
+  (nulo||I.nulo?'<div class="lg'+(mpIso==='nulo'?' on':'')+'" data-i="nulo"><i style="background:'+CINZA+'"></i><span>'+esc(I.nulo||'sem dado')+'</span><b>'+nulo+'</b></div>':'')+
+  '<div class="lg off"><i style="background:#eceef5"></i><span>fora dos filtros</span><b>'+(M.length-tot)+'</b></div>';
+ document.querySelectorAll('#mp-leg .lg[data-i]').forEach(d=>d.onclick=()=>{const v=d.dataset.i==='nulo'?'nulo':+d.dataset.i;mpIso=mpIso===v?null:v;this.upd()});
+ const m=mpSel?byCod[mpSel]:null,info=document.getElementById('mp-info');
+ info.innerHTML=m?'<h3>'+esc(m.municipio)+'</h3><div style="font-size:12.5px;color:var(--mut);margin-bottom:6px">'+esc(m.territorio)+' · '+esc(m.porte)+' · '+fN(m.populacao)+' hab.</div>'+
+  '<div class="hb" style="grid-template-columns:1fr auto"><span>Efetivos e celetistas</span><b>'+fN(m.efetivos+m.celetistas)+'</b></div><div class="hb" style="grid-template-columns:1fr auto"><span>Comissionados e temporários</span><b>'+fN(m.comissionados+m.temporarios)+'</b></div><div class="hb" style="grid-template-columns:1fr auto"><span>Obras por ano</span><b>'+fMi(m.obras_media_2021_2025)+'</b></div><div class="hb" style="grid-template-columns:1fr auto"><span>Despesa com pessoal / receita</span><b>'+fP(m.dtp_pct_rcl)+'</b></div><div class="hb" style="grid-template-columns:1fr auto"><span>Modalidades</span><b style="text-align:right;white-space:normal">'+esc(m.grupos_txt||'–')+'</b></div><button class="btn" type="button" id="mp-fic" style="margin-top:8px;width:100%">Abrir a ficha completa</button>':
+  '<h3>Município</h3><div style="color:var(--mut);font-size:13px">Clique em um município do mapa para ver o resumo.</div>';
+ const bf=document.getElementById('mp-fic');if(bf)bf.onclick=()=>{fichaSel=mpSel;ativar('fic')};
+ const rk=document.getElementById('mp-rk');
+ if(I.num){const l=ms.filter(x=>I.get(x)!=null).sort((a,b)=>I.get(b)-I.get(a)).slice(0,8);rk.innerHTML='<h3>Maiores valores, no filtro</h3>'+(l.map(x=>'<div class="hb rk" data-c="'+x.cod_ibge+'" style="grid-template-columns:1fr auto"><span>'+esc(x.municipio)+'</span><b>'+esc(I.fmt(I.get(x)))+'</b></div>').join('')||'<div class="vazio">Sem dados no filtro.</div>');rk.style.display='';rk.querySelectorAll('.rk').forEach(d=>d.onclick=()=>{mpSel=+d.dataset.c;this.upd()})}else rk.style.display='none'}});
+
+/* ===== Quadro de engenheiros ===== */
+let tQua;
+tab('qua','Quadro de engenheiros',{init(){document.getElementById('t-qua').innerHTML='<h2>Um município por linha'+Q('efetivo')+'</h2><p style="font-size:12.5px;color:var(--mut);margin:0 0 8px">Clique em uma linha para ver os vínculos por modalidade.</p><div id="q-t"></div>';
+ tQua=Tbl(document.getElementById('q-t'),{csv:'quadro_engenheiros_municipios',sort:['total_engenheiros',-1],rows:fMun,
+ cols:[{k:'municipio',label:'Município',cat:1},{k:'territorio',label:'Território',cat:1},{k:'porte',label:'Porte',cat:1},{k:'populacao',label:'População',num:1,fmt:fN},
+ {k:'efetivos',label:'Efetivos',num:1,bins:BC,fmt:fN},{k:'celetistas',label:'Celetistas',num:1,bins:BC,fmt:fN},{k:'comissionados',label:'Comissionados',num:1,bins:BC,fmt:fN},{k:'temporarios',label:'Temporários',num:1,bins:BC,fmt:fN},
+ {k:'total_engenheiros',label:'Total',num:1,bins:BC,fmt:fN},{k:'pct_precario',label:'% comiss. e temp.',num:1,bins:BP,fmt:v=>fP(v,0),help:'precario'},{k:'efetivos_por_10mil_hab',label:'Efetivos por 10 mil hab.',num:1,bins:B10,fmt:v=>fN(v,2)},
+ {k:'situacao_quadro',label:'Situação',cat:1,opt:v=>SIT[v]||v,fmt:v=>sitTag(v)},{k:'grupos_txt',label:'Modalidades'}],
+ expand:m=>{const rs=R.filter(r=>r.cod_ibge===m.cod_ibge);if(!rs.length)return'Nenhum vínculo de engenharia identificado nas fontes consultadas.';
+  return'<table><thead><tr><th>Modalidade</th><th>Vínculo</th><th>Órgão</th><th class="n">Vínculos</th><th class="n">Remuneração total (RAIS)</th><th class="n">Salário-base</th><th>Fonte</th></tr></thead><tbody>'+rs.map(r=>'<tr><td>'+esc(r.modalidade)+'</td><td>'+esc(r.categoria)+'</td><td>'+esc(r.orgao)+'</td><td class="n">'+fN(r.vinculos)+'</td><td class="n">'+fR(r.remuneracao_total_rais_rs)+'</td><td class="n">'+fR(r.salario_base_rs)+'</td><td style="white-space:normal">'+esc(r.fonte)+'</td></tr>').join('')+'</tbody></table>'}})},
+upd(){tQua.refresh()}});
+
+/* ===== Remuneração ===== */
+let tRem;
+tab('rem','Remuneração',{init(){document.getElementById('t-rem').innerHTML='<div id="r-cards"></div><h2>Classificação e custo</h2><div class="grid2" id="r-g"></div><h2>Linhas por município e modalidade'+Q('rem')+'</h2><div id="r-t"></div>';
+ tRem=Tbl(document.getElementById('r-t'),{csv:'remuneracao_engenheiros',sort:['vinculos',-1],rows:fRem,
+ cols:[{k:'municipio',label:'Município',cat:1},{k:'territorio',label:'Território',cat:1},{k:'porte',label:'Porte',cat:1},{k:'grupo',label:'Modalidade',cat:1},{k:'categoria',label:'Vínculo',cat:1},{k:'vinculos',label:'Vínculos',num:1,bins:BC,fmt:fN},
+ {k:'jornada_horas',label:'Jornada (h)',num:1,fmt:(v,r)=>v==null?'–':fN(v)+(r.jornada_assumida_40h?'*':'')},{k:'salario_base_rs',label:'Salário-base',num:1,bins:BSAL,fmt:fR},{k:'remuneracao_total_rais_rs',label:'Remuneração total (RAIS)',num:1,bins:BSAL,fmt:fR},
+ {k:'piso_lei_4950a_rs',label:'Piso 4.950-A',num:1,fmt:fR,help:'piso'},{k:'mediana_outros_nivel_superior_rs',label:'Mediana outros cargos superiores',num:1,fmt:fR},{k:'mediana_engenheiros_mesmo_porte_rs',label:'Mediana engenheiros, mesmo porte',num:1,fmt:fR},
+ {k:'classificacao',label:'Classificação',cat:1,fmt:clsTag},{k:'custo_anual_sem_encargos_rs',label:'Custo anual de adequação',num:1,bins:BCUS,fmt:v=>v==null?'<span class="nd">–</span>':fR(v),help:'custo'}]})},
+upd(){const rs=fRem(),ef=rs.filter(r=>r.categoria==='Estatutário efetivo'||r.categoria==='Celetista'),nv=sum(ef.map(r=>r.vinculos));
+ const ab=sum(ef.filter(r=>r.classificacao&&(r.classificacao.startsWith('Abaixo')||r.classificacao==='Inadequada')).map(r=>r.vinculos));
+ const sb=ef.filter(r=>r.salario_base_rs!=null),custo=sum(ef.map(r=>r.custo_anual_sem_encargos_rs));
+ document.getElementById('r-cards').innerHTML=cards([['Engenheiros efetivos e celetistas',fN(nv),'nas linhas do filtro'],['Abaixo do piso, comprovado',fN(ab),fP(nv?ab/nv*100:null,0)+' do total','rem'],['Com salário-base levantado',fN(sum(sb.map(r=>r.vinculos))),'o restante só tem remuneração total da RAIS'],['Custo anual mínimo de adequação',fMi(custo),'sem encargos patronais; estimativa por baixo','custo'],['Piso Lei 4.950-A, 8 horas',fR2(ref('Piso Lei 4.950-A, 8h, 2026')),'salário mínimo de 2026','piso'],['Base do STF, 8 horas',fR2(ref('Base STF, 8h')),'referência do Supremo']]);
+ const cl={};ef.forEach(r=>{const k=r.classificacao||'Sem remuneração informada';cl[k]=(cl[k]||0)+r.vinculos});
+ const cor=k=>k.startsWith('Adequada')?'var(--ok)':k.startsWith('Parcial')?'#c99a00':k.startsWith('Inadequada')||k.startsWith('Abaixo')?'var(--alerta)':'#8a8fa8';
+ const cm={};ef.forEach(r=>{if(r.custo_anual_sem_encargos_rs){cm[r.municipio]=(cm[r.municipio]||0)+r.custo_anual_sem_encargos_rs}});
+ document.getElementById('r-g').innerHTML=pan('Engenheiros efetivos e celetistas por classificação','rem',hbars(Object.entries(cl).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({l:k,v,c:cor(k)})),{max:nv||1}))+
+  pan('Maior custo anual de adequação, por município','custo',hbars(Object.entries(cm).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v])=>({l:k,v,t:fMi(v),c:'var(--azul)'}))))+
+  '<p style="font-size:12px;color:var(--mut);grid-column:1/-1;margin:0">* jornada assumida em 40 horas porque a RAIS não a informou.</p>';
+ tRem.refresh()}});
+
+/* ===== Obras e investimento ===== */
+let tOb,tOf;
+tab('obr','Obras e investimento',{init(){document.getElementById('t-obr').innerHTML='<div id="o-cards"></div><h2>Obra por engenheiro'+Q('obras')+'</h2><div class="grid2" id="o-g"></div><h2>Um município por linha</h2><div id="o-t"></div><h2>Obras federais paralisadas, inacabadas e canceladas'+Q('obrasfed')+'</h2><div id="o-f"></div>';
+ const cols=[{k:'municipio',label:'Município',cat:1},{k:'territorio',label:'Território',cat:1},{k:'porte',label:'Porte',cat:1},{k:'efetivos',label:'Efetivos',num:1,bins:BC,fmt:fN},
+ {k:'obras_media_2021_2025',label:'Obras por ano (média 2021-25)',num:1,bins:BRS,fmt:fMi},{k:'obras_por_efetivo',label:'Obras por ano, por efetivo',num:1,bins:BVAL,fmt:fMi},{k:'obras_por_habitante',label:'Obras por habitante',num:1,bins:BHAB,fmt:fR},
+ {k:'obrasgov_pref_execucao',label:'Obrasgov em execução',num:1,bins:BC,fmt:fN},{k:'obrasgov_pref_paralisadas',label:'Paralisadas ou inacabadas',num:1,bins:BC,fmt:fN},{k:'obrasgov_pref_valor_previsto',label:'Valor previsto Obrasgov',num:1,bins:BRS,fmt:fMi},
+ {k:'pncp_conc_eng',label:'Concorrências de engenharia (PNCP)',num:1,fmt:fN},{k:'transf_especiais_invest',label:'Transferências especiais p/ investimento',num:1,bins:BRS,fmt:fMi}];
+ if(CGU)cols.push({k:'cgu_vigentes_n',label:'Convênios CGU vigentes',num:1,bins:BC,fmt:fN,help:'cgu'},{k:'cgu_vigentes_valor',label:'Valor dos convênios',num:1,bins:BRS,fmt:fMi});
+ tOb=Tbl(document.getElementById('o-t'),{csv:'obras_e_investimento',sort:['obras_media_2021_2025',-1],rows:fMun,cols});
+ tOf=Tbl(document.getElementById('o-f'),{csv:'obras_federais_com_problema',sort:['valor_previsto_rs',-1],rows:()=>{const ids=new Set(fMun().map(m=>m.cod_ibge));return O.filter(o=>ids.has(o.cod_ibge))},
+ cols:[{k:'municipio',label:'Município',cat:1},{k:'situacao',label:'Situação',cat:1},{k:'nome',label:'Obra'},{k:'valor_previsto_rs',label:'Valor previsto',num:1,bins:BRS,fmt:fMi},{k:'executor',label:'Executor'},{k:'repassador',label:'Repassador'},{k:'dt_final_prevista',label:'Fim previsto'},{k:'motivo_informado',label:'Motivo informado'}]})},
+upd(){const ms=fMun(),sem=ms.filter(m=>m.sem_efetivo),tot=sum(ms.map(m=>m.obras_media_2021_2025)),ids=new Set(ms.map(m=>m.cod_ibge)),of=O.filter(o=>ids.has(o.cod_ibge));
+ const cp=ms.filter(m=>!m.sem_efetivo&&m.obras_por_efetivo!=null).map(m=>m.obras_por_efetivo);
+ document.getElementById('o-cards').innerHTML=cards([['Obras empenhadas por ano',fMi(tot),'média 2021 a 2025, municípios do filtro','obras'],['Onde não há engenheiro estável',fMi(sum(sem.map(m=>m.obras_media_2021_2025))),fP(tot?sum(sem.map(m=>m.obras_media_2021_2025))/tot*100:null,0)+' do valor, em '+sem.length+' municípios','semef'],['Obra anual por engenheiro efetivo',fMi(med(cp)),'mediana dos municípios com efetivo'],['Obras federais com problema',fN(of.length),fMi(sum(of.map(o=>o.valor_previsto_rs)))+' previstos','obrasfed']]);
+ const gr=[['Nenhum efetivo',m=>m.efetivos+m.celetistas===0],['1 ou 2 efetivos',m=>{const n=m.efetivos+m.celetistas;return n>=1&&n<=2}],['3 a 5 efetivos',m=>{const n=m.efetivos+m.celetistas;return n>=3&&n<=5}],['6 ou mais efetivos',m=>m.efetivos+m.celetistas>=6]];
+ const top=sem.filter(m=>m.obras_media_2021_2025>0).sort((a,b)=>b.obras_media_2021_2025-a.obras_media_2021_2025).slice(0,12);
+ document.getElementById('o-g').innerHTML=pan('Obras por ano, segundo o tamanho do quadro efetivo','obras',hbars(gr.map(g=>{const s=ms.filter(g[1]);return{l:g[0]+' ('+s.length+' municípios)',v:sum(s.map(m=>m.obras_media_2021_2025)),t:fMi(sum(s.map(m=>m.obras_media_2021_2025))),c:g[0]==='Nenhum efetivo'?'var(--verm)':'var(--azul)'}})))+
+  pan('Maiores volumes de obra sem engenheiro estável','semef',hbars(top.map(m=>({l:m.municipio,v:m.obras_media_2021_2025,t:fMi(m.obras_media_2021_2025),c:'var(--verm)'}))));
+ tOb.refresh();tOf.refresh()}});
+
+/* ===== Capacidade fiscal ===== */
+let tFi;
+const FAIXAS=['Abaixo do alerta (até 48,6%)','Alerta (48,6% a 51,3%)','Prudencial (51,3% a 54%)','Acima do limite (54%)','Dado a conferir (acima de 100%)'];
+tab('fis','Capacidade fiscal',{init(){document.getElementById('t-fis').innerHTML='<div id="f-cards"></div><h2>Despesa com pessoal'+Q('fiscal')+'</h2><div class="grid2" id="f-g"></div><h2>Um município por linha</h2><div id="f-t"></div>';
+ tFi=Tbl(document.getElementById('f-t'),{csv:'capacidade_fiscal',sort:['dtp_pct_rcl',-1],rows:fMun,
+ cols:[{k:'municipio',label:'Município',cat:1},{k:'territorio',label:'Território',cat:1},{k:'porte',label:'Porte',cat:1},{k:'rcl',label:'Receita corrente líquida',num:1,bins:BRS,fmt:fMi},
+ {k:'dtp_pct_rcl',label:'Despesa com pessoal / RCL',num:1,bins:BDTP,fmt:(v,r)=>v==null?'<span class="nd">–</span>':'<span class="'+(v>100?'alert':'')+'">'+fP(v)+(v>100?' ⚠':'')+'</span>',help:'fiscal'},
+ {k:'faixa_lrf',label:'Faixa da LRF',cat:1},{k:'margem_ate_prudencial',label:'Margem até o limite prudencial',num:1,bins:BMAR,fmt:(v)=>v==null?'<span class="nd">–</span>':'<span class="'+(v<0?'alert':'')+'">'+fMi(v)+'</span>',help:'margem'},
+ {k:'custo_adequacao_sem_encargos',label:'Custo de adequação (sem encargos)',num:1,bins:BCUS,fmt:fMi,help:'custo'},{k:'custo_pct_rcl',label:'Custo / RCL',num:1,bins:BPCT,fmt:v=>fP(v,2),help:'custopct'},{k:'custo_pct_margem',label:'Custo / margem',num:1,fmt:v=>fP(v,0)}]})},
+upd(){const ms=fMun(),fx={};ms.forEach(m=>{if(m.faixa_lrf)fx[m.faixa_lrf]=(fx[m.faixa_lrf]||0)+1});
+ const sc=ms.filter(m=>m.dtp_pct_rcl!=null&&m.dtp_pct_rcl<=100);
+ document.getElementById('f-cards').innerHTML=cards([['Acima do limite de 54%',fN(fx[FAIXAS[3]]||0),'não podem criar despesa de pessoal','fiscal'],['No limite prudencial',fN(fx[FAIXAS[2]]||0),'entre 51,3% e 54%'],['Em alerta',fN(fx[FAIXAS[1]]||0),'entre 48,6% e 51,3%'],['Abaixo do alerta',fN(fx[FAIXAS[0]]||0),'até 48,6%'],['Dado a conferir',fN(fx[FAIXAS[4]]||0),'acima de 100%, provável erro de preenchimento'],['Mediana da despesa com pessoal',fP(med(sc.map(m=>m.dtp_pct_rcl))),'sobre a RCL, sem os valores a conferir']]);
+ const cor=['var(--ok)','#c99a00','#d9731a','var(--alerta)','#8a8fa8'];
+ document.getElementById('f-g').innerHTML=pan('Municípios por faixa da LRF','fiscal',hbars(FAIXAS.map((f,i)=>({l:f,v:fx[f]||0,c:cor[i]})),{max:ms.length||1}))+
+  pan('Maiores despesas com pessoal (até 100%)','fiscal',hbars(sc.slice().sort((a,b)=>b.dtp_pct_rcl-a.dtp_pct_rcl).slice(0,12).map(m=>({l:m.municipio,v:m.dtp_pct_rcl,t:fP(m.dtp_pct_rcl),c:m.dtp_pct_rcl>54?'var(--alerta)':'var(--azul)'})),{max:100}));
+ tFi.refresh()}});
+
+/* ===== Ficha do município ===== */
+let fichaSel=null;
+tab('fic','Ficha do município',{init(){document.getElementById('t-fic').innerHTML='<div class="tools noprint"><select id="fic-s"><option value="">Escolha o município</option>'+M.slice().sort((a,b)=>ptSort(a.municipio,b.municipio)).map(m=>'<option value="'+m.cod_ibge+'">'+esc(m.municipio)+'</option>').join('')+'</select>'+Q('ficha')+'<button class="btn" type="button" id="fic-p">Imprimir ou salvar em PDF</button></div><div id="fic"></div>';
+ document.getElementById('fic-s').onchange=e=>{fichaSel=e.target.value?Number(e.target.value):null;this.upd()};document.getElementById('fic-p').onclick=()=>window.print()},
+upd(){const s=document.getElementById('fic-s');if(G.municipio.size===1&&fichaSel==null){fichaSel=[...G.municipio][0]}s.value=fichaSel||'';const el=document.getElementById('fic');
+ if(!fichaSel){el.innerHTML='<div class="vazio">Escolha um município na lista acima.</div>';return}
+ const m=byCod[fichaSel],rs=R.filter(r=>r.cod_ibge===fichaSel),of=O.filter(o=>o.cod_ibge===fichaSel);
+ const kv=a=>'<div class="kv">'+a.map(x=>'<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+'</div>';
+ el.innerHTML='<div class="ficha"><h1>'+esc(m.municipio)+'</h1><div style="color:var(--mut);font-size:12.5px">Território '+esc(m.territorio)+' · porte '+esc(m.porte)+' · '+fN(m.populacao)+' habitantes</div>'+
+ '<h5>Quadro de engenheiros</h5>'+kv([['Efetivos',fN(m.efetivos)],['Celetistas',fN(m.celetistas)],['Comissionados',fN(m.comissionados)],['Temporários ou contratados',fN(m.temporarios)],['Total identificado',fN(m.total_engenheiros)],['Situação',esc(SIT[m.situacao_quadro])]])+
+ (rs.length?'<table style="margin-top:8px"><thead><tr><th>Modalidade</th><th>Vínculo</th><th class="n">Vínculos</th><th class="n">Remuneração total</th><th class="n">Salário-base</th><th>Classificação</th></tr></thead><tbody>'+rs.map(r=>'<tr><td>'+esc(r.modalidade)+'</td><td>'+esc(r.categoria)+'</td><td class="n">'+fN(r.vinculos)+'</td><td class="n">'+fR(r.remuneracao_total_rais_rs)+'</td><td class="n">'+fR(r.salario_base_rs)+'</td><td>'+clsTag(r.classificacao)+'</td></tr>').join('')+'</tbody></table>':'<p style="color:var(--mut)">Nenhum engenheiro identificado nas fontes consultadas.</p>')+
+ '<h5>Remuneração</h5>'+kv([['Piso Lei 4.950-A, 8 horas',fR2(ref('Piso Lei 4.950-A, 8h, 2026'))],['Base do STF, 8 horas',fR2(ref('Base STF, 8h'))],['Mediana de outros cargos superiores',fR(m.outros_nivel_superior_mediana)],['Custo anual de adequação, sem encargos',fMi(m.custo_adequacao_sem_encargos)],['Custo sobre a receita',fP(m.custo_pct_rcl,2)],['Custo sobre a margem prudencial',fP(m.custo_pct_margem,0)]])+
+ '<h5>Obras e investimento</h5>'+kv([['Obras por ano (média 2021-25)',fMi(m.obras_media_2021_2025)],['Obras por ano, por efetivo',fMi(m.obras_por_efetivo)],['Obras por habitante',fR(m.obras_por_habitante)],['Obrasgov em execução',fN(m.obrasgov_pref_execucao)],['Paralisadas ou inacabadas',fN(m.obrasgov_pref_paralisadas)],['Transferências especiais p/ investimento',fMi(m.transf_especiais_invest)]].concat(CGU?[['Convênios CGU vigentes',fN(m.cgu_vigentes_n)+' ('+fMi(m.cgu_vigentes_valor)+')']]:[]))+
+ (of.length?'<table style="margin-top:8px"><thead><tr><th>Obra federal com problema</th><th>Situação</th><th class="n">Valor previsto</th></tr></thead><tbody>'+of.map(o=>'<tr><td style="white-space:normal">'+esc(o.nome)+'</td><td>'+esc(o.situacao)+'</td><td class="n">'+fMi(o.valor_previsto_rs)+'</td></tr>').join('')+'</tbody></table>':'')+
+ '<h5>Capacidade fiscal</h5>'+kv([['Receita corrente líquida',fMi(m.rcl)],['Despesa com pessoal / RCL',fP(m.dtp_pct_rcl)+(m.dtp_pct_rcl>100?' (conferir)':'')],['Faixa da LRF',esc(m.faixa_lrf||'–')],['Margem até o limite prudencial',fMi(m.margem_ate_prudencial)]])+
+ '<p style="font-size:11.5px;color:var(--mut);margin-top:14px">Fontes: RAIS 2025, Novo Caged, Siconfi (DCA e RGF), PNCP, Transferegov, Obrasgov'+(CGU?', CGU':'')+'. Um traço indica dado não levantado. Elaborado pelo Senge Bahia.</p></div>'}});
+
+/* ---------- partida ---------- */
+const tabsEl=document.getElementById('tabs');
+tabsEl.innerHTML=TABS.map(t=>'<button type="button" data-t="'+t.id+'">'+esc(t.label)+'</button>').join('');
+tabsEl.onclick=e=>{const b=e.target.closest('button');if(b)ativar(b.dataset.t)};
+{const d=D.meta.gerado_em.split('-');document.getElementById('atu').textContent='Fontes públicas. Atualizado em '+d[2]+'/'+d[1]+'/'+d[0]+'.'}
+mkBar();ativar('pan');
+</script>
+</body>
+</html>

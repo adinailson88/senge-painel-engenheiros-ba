@@ -1,0 +1,22 @@
+cbo|modalidade
+214005|Engenheiro Ambiental
+214205|Engenheiro Civil
+214215|Engenheiro Civil (Edificações)
+214255|Engenheiro Civil (Rodovias)
+214260|Engenheiro Civil (Saneamento)
+214270|Engenheiro Civil (Transportes e Trânsito)
+214305|Engenheiro Eletricista
+214315|Engenheiro Eletricista de Manutenção
+214405|Engenheiro Mecânico
+214505|Engenheiro Químico
+214705|Engenheiro de Minas
+214805|Engenheiro Agrimensor
+214810|Engenheiro Cartógrafo
+214905|Engenheiro de Produção
+214910|Engenheiro de Controle de Qualidade
+214915|Engenheiro de Segurança do Trabalho
+214920|Engenheiro de Riscos
+222105|Engenheiro Agrícola
+222110|Engenheiro Agrônomo
+222115|Engenheiro de Pesca
+222120|Engenheiro Florestal
